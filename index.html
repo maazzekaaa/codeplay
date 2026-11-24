@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CODEPLAY — Belajar Logika Pemrograman lewat Game</title>
+  <meta name="description" content="CODEPLAY: media belajar logika pemrograman untuk SMP Kelas VII lewat game interaktif.">
+  <!-- ikon tab browser (logo CODEPLAY) -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#fff6e4">
+  <!-- gaya dasar (semua halaman) -->
+  <link rel="stylesheet" href="css/base.css">
+  <!-- gaya per halaman -->
+  <link rel="stylesheet" href="css/pages/beranda.css">
+  <link rel="stylesheet" href="css/pages/materi.css">
+  <link rel="stylesheet" href="css/pages/game.css">
+  <link rel="stylesheet" href="css/pages/kuis.css">
+  <link rel="stylesheet" href="css/pages/modul.css">
+  <link rel="stylesheet" href="css/pages/progres.css">
+</head>
+<body>
+  <a class="skip" href="#app">Lewati ke konten</a>
+  <header class="top">
+    <a class="logo" href="#/beranda" aria-label="CODEPLAY, ke beranda">
+      <span class="logo-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>CODE<b>PLAY</b></span>
+    </a>
+    <nav id="nav" aria-label="Menu utama">
+      <a data-p="beranda" href="#/beranda"><i data-icon="home"></i><span>Beranda</span></a>
+      <a data-p="materi" href="#/materi"><i data-icon="book"></i><span>Materi</span></a>
+      <a data-p="game" href="#/game"><i data-icon="gamepad"></i><span>Game</span></a>
+      <a data-p="modul" href="#/modul"><i data-icon="library"></i><span>Modul Ajar</span></a>
+      <a data-p="kuis" href="#/kuis"><i data-icon="quiz"></i><span>Kuis</span></a>
+      <a data-p="progres" href="#/progres"><i data-icon="trophy"></i><span>Progres</span></a>
+      <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    </nav>
+    <div class="top-tools">
+      <a class="pill" id="pill" href="#/progres" aria-live="polite" title="Lihat progres">
+        <span class="ring" id="pillRing" aria-hidden="true"></span><span>Progres <span id="pillText">0%</span></span>
+      </a>
+      <button class="icon-btn alt" id="soundBtn" type="button" aria-label="Suara"><i data-icon="volume"></i></button>
+      <button class="icon-btn alt" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
+    </div>
+    <span class="top-meter" id="topMeter" aria-hidden="true"></span>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="foot">
+    <p><b>CODEPLAY</b> — Belajar Logika Pemrograman melalui Game Interaktif · SMP Kelas VII (Fase D) · Informatika</p>
+    <p class="muted">Draft konsep kelompok · Mata kuliah Belajar dan Pembelajaran</p>
+  </footer>
+
+  <div id="toasts" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <button id="toTop" class="icon-btn" type="button" aria-label="Kembali ke atas"><i data-icon="up"></i></button>
+
+  <!-- 1. data konten -->
+  <script src="js/data.js"></script>
+  <!-- 2. inti aplikasi -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/icons.js"></script>
+  <script src="js/core/progress.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/router.js"></script>
+  <!-- 3. mesin game -->
+  <script src="js/games/maze.js"></script>
+  <script src="js/games/questions.js"></script>
+  <!-- 4. halaman -->
+  <script src="js/pages/beranda.js"></script>
+  <script src="js/pages/materi.js"></script>
+  <script src="js/pages/game.js"></script>
+  <script src="js/pages/kuis.js"></script>
+  <script src="js/pages/modul.js"></script>
+  <script src="js/pages/progres.js"></script>
+  <!-- 5. mulai -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* ============ Halaman: Modul Ajar ============ */
+.mtabs .tab{font-size:.92rem}
+.mbody{animation:pageIn .45s var(--smooth)}
+ol.task textarea{transition:box-shadow .3s var(--smooth),border-color .3s}
+#print{display:inline-flex;align-items:center;gap:.4rem}
+ol.task li{margin-bottom:1rem}
+ol.task textarea{margin-top:.4rem;min-height:70px;font-family:inherit;resize:vertical}
+.saved{display:inline-flex;align-items:center;gap:.25rem;font-size:.85rem;font-weight:800;color:var(--good);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .4s var(--spring)}
+.saved.show{opacity:1;transform:none}
+.phase{border-left:6px solid var(--c);padding-left:1rem;margin:1rem 0}
+.phase h3{margin-top:.3rem;display:flex;align-items:center;gap:.5rem}
+.phase h3 .ic{color:var(--c)}

@@ -1,0 +1,18 @@
+/* ============ Halaman: Progres ============ */
+.pgrid{display:grid;grid-template-columns:260px 1fr;gap:1.5rem;align-items:start}
+.big-ring{--p:0;width:200px;height:200px;margin:0 auto;border-radius:50%;border:var(--line);display:grid;place-items:center;
+  background:conic-gradient(var(--violet) calc(var(--p)*1%),#fff 0);box-shadow:var(--shadow);transition:--p 1.2s var(--ease)}
+.big-ring b{width:140px;height:140px;border-radius:50%;background:var(--paper);border:var(--line);display:grid;place-items:center;font-size:2.4rem}
+.prow{display:grid;grid-template-columns:150px 1fr auto;gap:1rem;align-items:center;margin:.6rem 0}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-top:1rem}
+.bdg{text-align:center;background:#fff;border:var(--line);border-radius:var(--r);padding:.8rem .5rem;font-size:.85rem;font-weight:800;transition:transform .45s var(--spring),box-shadow .3s}
+.bdg .e{display:grid;place-items:center;width:3rem;height:3rem;margin:0 auto .4rem;border:var(--line);border-radius:50%;background:#fff;color:var(--violet)}
+.bdg .e .ic{width:1.6rem;height:1.6rem}
+.bdg:not(.locked) .e{background:var(--amber);color:var(--ink);animation:badgeIn .8s var(--spring) both}
+@keyframes badgeIn{from{transform:scale(0) rotate(-90deg)}}
+.bdg.locked{filter:grayscale(1);opacity:.45}
+.bdg:not(.locked){background:var(--amber-soft)}
+.bdg:not(.locked):hover{transform:rotate(-4deg) scale(1.06);box-shadow:4px 4px 0 var(--ink)}
+.prow .meter i{transition:width 1.2s var(--smooth)}
+.card h3 .ic,.card h2 .ic{color:var(--violet)}
+@media (max-width:820px){.pgrid{grid-template-columns:1fr}.prow{grid-template-columns:1fr}}
