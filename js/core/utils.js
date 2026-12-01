@@ -17,5 +17,18 @@ const materiBody = m => `<p>${esc(m.p)}</p>`
   + (m.list ? `<ul class="mlist">${m.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
   + (m.code ? codeBlock(m.code) : '')
   + (m.tip ? `<div class="tip">${icon('bulb')}<p>${esc(m.tip)}</p></div>` : '');
+/* kotak umpan balik jawaban: status, jawaban siswa vs kunci, lalu pembahasan bertahap */
+const feedbackHTML = (ok, q, given) => {
+  const key = q.type === 'input' ? q.a : q.opts[q.a];
+  const steps = String(q.why || '').split('\n').filter(Boolean);
+  const why = steps.length > 1
+    ? `<ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`
+    : `<p>${esc(steps[0] || '')}</p>`;
+  return `${icon(ok ? 'ok' : 'no')}<div class="fb-body">
+    <b class="fb-title">${ok ? 'Benar!' : 'Belum tepat.'}</b>
+    ${ok ? '' : `<p class="fb-ans">Jawabanmu: <span>${esc(given)}</span><br>Jawaban yang benar: <b>${esc(key)}</b></p>`}
+    <div class="why"><span class="why-label">${icon('bulb')} Pembahasan</span>${why}</div>
+  </div>`;
+};
 /* blok kode dengan tombol salin */
 const codeBlock = code => `<div class="codebox"><pre class="code">${esc(code)}</pre><button class="copy" type="button">${icon('copy')}<span>Salin</span></button></div>`;

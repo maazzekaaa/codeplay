@@ -11,7 +11,7 @@ Buka `index.html` langsung di browser (tidak perlu server). Setelah mengedit fil
 | Soal game Variable & Decision Challenge | `js/data.js` → `QBANK` |
 | Soal kuis evaluasi | `js/data.js` → `QUIZ` |
 | Durasi (menit per JP, JP per pertemuan) | `js/data.js` → `PROGRAM` |
-| Capaian Pembelajaran (CP) Fase D | `js/data.js` → `CP` |
+| Capaian Pembelajaran (satu rumusan CP) | `js/data.js` → `CP.capaian` |
 | Tujuan pembelajaran (TP) + indikator per topik | `js/data.js` → `tp:` di tiap topik |
 | Rencana pertemuan (pendahuluan/inti/penutup) | `js/data.js` → `pertemuan:` di tiap topik, dan `EVALUASI` |
 | Menu navigasi, judul tab, footer, favicon | `index.html` |
@@ -100,10 +100,12 @@ dan `ARP` (pola melodi). Musik baru berbunyi setelah pengunjung mengklik/menekan
 apa pun (aturan browser), dan bisa dimatikan lewat tombol not balok di header.
 
 **Browser masih menampilkan versi lama?** Naikkan angka `?v=…` pada semua tautan
-`css/…` dan `js/…` di `index.html` (misalnya `?v=20261206` → `?v=20261207`).
+`css/…` dan `js/…` di `index.html` (misalnya `?v=20261208` → `?v=20261209`).
 
 **Menambah atau mengubah soal** — ada tiga bank soal terpisah di `js/data.js` supaya soal tidak berulang:
 `LATIHAN` (halaman Materi), `QBANK` (game Variabel & Percabangan), dan `QUIZ` (Kuis evaluasi).
 Format pilihan ganda: `{ q: 'Pertanyaan', code: 'kode (opsional)', opts: ['A', 'B', 'C', 'D'], a: 0, why: 'Pembahasan' }`
 (`a` = nomor jawaban benar, mulai dari 0; urutan pilihan diacak otomatis).
+Pembahasan (`why`) bisa dibuat bertahap: pisahkan tiap langkah dengan `\n`,
+misalnya `why: 'Langkah 1 ...\nLangkah 2 ...\nJadi jawabannya ...'` — tiap baris tampil sebagai nomor.
 Format isian angka: `{ type: 'input', q: '...', code: '...', a: '8', why: '...' }`.

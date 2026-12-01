@@ -40,7 +40,7 @@ const QuizEngine = (() => {
           inp.disabled = true; $('#f button').disabled = true;
           const ok = Number(v) === Number(q.a);
           inp.classList.add(ok ? 'ok' : 'no');
-          result(ok, q, inp);
+          result(ok, q, inp, v);
         };
       } else {
         $$('.opt', box).forEach(b => b.onclick = () => pick(b, q));
@@ -51,9 +51,9 @@ const QuizEngine = (() => {
       const k = +b.dataset.k;
       $$('.opt', box).forEach(x => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add('ok'); else if (x !== b) x.classList.add('dim'); });
       if (k !== q.a) b.classList.add('no');
-      result(k === q.a, q, b);
+      result(k === q.a, q, b, q.opts[k]);
     }
-    function result(ok, q, el) {
+    function result(ok, q, el, given) {
       answered = true;
       if (ok) { score++; streak++; } else streak = 0;
       results.push({ topic: q.topic, ok, q: q.q });
@@ -62,7 +62,7 @@ const QuizEngine = (() => {
       if (streak >= 2) { st.hidden = false; $('span', st).textContent = `${streak} beruntun`; st.classList.remove('bump'); void st.offsetWidth; st.classList.add('bump'); }
       else st.hidden = true;
       const fb = $('#fb'); fb.className = 'fb ' + (ok ? 'good' : 'bad');
-      fb.innerHTML = `${icon(ok ? 'ok' : 'no')}<div><b>${ok ? 'Benar!' : 'Belum tepat.'}</b>${!ok && q.type === 'input' ? ' Jawaban: <b>' + esc(q.a) + '</b>.' : ''} ${esc(q.why)}</div>`;
+      fb.innerHTML = feedbackHTML(ok, q, given);
       $('#nxt').innerHTML = `<div class="actions"><button id="go">${i + 1 < n ? 'Lanjut ' + icon('right') : icon('flag') + ' Lihat hasil'}</button></div>`;
       $('#go').focus({ preventScroll: true });
       $('#go').onclick = () => {

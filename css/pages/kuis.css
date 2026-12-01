@@ -64,3 +64,26 @@ form.inline button{display:inline-flex;align-items:center;gap:.35rem}
 .quiz-topics li:hover{transform:translateX(3px)}
 .review li{transition:transform .15s ease}
 .review li:hover{transform:translateX(3px)}
+
+/* ---------- umpan balik & pembahasan yang lebih rinci ---------- */
+.fb{align-items:flex-start}
+.fb-body{flex:1;min-width:0;display:grid;gap:var(--s1)}
+.fb-title{font-size:1.05rem}
+.fb-ans{margin:0;font-weight:600;line-height:1.55}
+.fb-ans span{text-decoration:line-through;text-decoration-color:var(--bad);color:#7a2a30}
+.why{background:#fff;border:2px solid rgba(29,27,58,.15);border-radius:10px;padding:var(--s2) var(--s3);font-weight:500;color:var(--ink)}
+.why-label{display:flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.why-label .ic{width:16px;height:16px;color:#c98a00}
+.why ol{margin:0;padding-left:1.25rem;display:grid;gap:.3rem;line-height:1.55}
+.why ol li::marker{font-weight:800;color:var(--violet)}
+.why p{margin:0;line-height:1.55}
+.fb .fb-body > .why .ic{color:#c98a00}
+/* HP: ikon sejajar judul, pembahasan memakai lebar penuh */
+@media (max-width:600px){
+  .fb{display:block;padding:var(--s2) var(--s3)}
+  .fb > .ic{float:left;margin:.15rem .45rem 0 0}
+  .fb-body{display:block}
+  .fb-ans{margin-top:.35rem}
+  .why{margin-top:var(--s2);padding:var(--s2)}
+  .why ol{padding-left:1.1rem}
+}

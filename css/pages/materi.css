@@ -74,3 +74,8 @@
   .toc summary .now{flex:1;min-width:0;max-width:none}
   .toc summary .muted{display:none}
 }
+/* HP: latihan di dalam artikel memakai padding lebih kecil agar teks tidak sempit */
+@media (max-width:600px){
+  .latihan-box .qcard{padding:var(--s3) var(--s2);border-width:2px}
+  .latihan-start{padding:var(--s3)}
+}

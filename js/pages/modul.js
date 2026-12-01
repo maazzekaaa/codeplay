@@ -19,7 +19,7 @@ const ModulTabs = {
     <tr><td>Mata pelajaran</td><td>Informatika</td></tr>
     <tr><td>Subtema</td><td>${esc(t.name)}</td></tr>
     <tr><td>Alokasi waktu</td><td><b>${d.pertemuan} pertemuan × ${PROGRAM.jpPerPertemuan} JP = ${d.jp} JP (${d.menit} menit)</b><br><span class="muted">1 JP = ${PROGRAM.menitPerJP} menit</span></td></tr>
-    <tr><td>Elemen CP</td><td>${t.cp.map(k => esc(CP[k].elemen)).join('; ')}</td></tr>
+    <tr><td>Capaian Pembelajaran</td><td>${esc(CP.capaian)}</td></tr>
     <tr><td>Kompetensi awal</td><td>${esc(t.kompetensiAwal)}</td></tr>
     <tr><td>Profil Pelajar Pancasila</td><td>Bernalar kritis, mandiri, kreatif; gotong royong saat diskusi</td></tr>
     <tr><td>Sarana & media</td><td>Website CODEPLAY, perangkat dengan peramban, LKPD</td></tr>
@@ -27,12 +27,13 @@ const ModulTabs = {
     <tr><td>Landasan teori</td><td>Konstruktivisme, kognitivisme, dan konstruktivisme sosial untuk diskusi</td></tr>
     <tr><td>Pemahaman bermakna</td><td>${esc(t.bermakna)}</td></tr></tbody></table>`;
   },
-  cp: t => `<h3>Capaian Pembelajaran (Fase D)</h3>
-    ${t.cp.map(k => `<div class="cpbox"><b>${esc(CP[k].elemen)}</b><p>${esc(CP[k].capaian)}</p></div>`).join('')}
+  cp: t => `<h3>Capaian Pembelajaran</h3>
+    <div class="cpbox"><b>${esc(CP.judul)}</b><p>${esc(CP.capaian)}</p></div>
     <h3>Tujuan pembelajaran</h3><p>${esc(t.tujuan)}</p>
     <h3>Keselarasan CP – TP – indikator</h3>
-    <div class="table-scroll"><table class="align"><thead><tr><th>Elemen CP</th><th>Tujuan pembelajaran (TP)</th><th>Indikator ketercapaian</th><th>Pertemuan</th></tr></thead><tbody>
-    ${t.tp.map(x => `<tr><td><span class="cp-tag">${x.cp}</span></td><td><b>${x.kode}</b> ${esc(x.tp)}</td><td>${esc(x.indikator)}</td>
+    <p class="muted">Setiap tujuan pembelajaran (TP) di bawah ini diturunkan dari satu CP di atas.</p>
+    <div class="table-scroll"><table class="align"><thead><tr><th>Kode</th><th>Tujuan pembelajaran (TP)</th><th>Indikator ketercapaian</th><th>Pertemuan</th></tr></thead><tbody>
+    ${t.tp.map(x => `<tr><td><span class="cp-tag">TP ${x.kode}</span></td><td>${esc(x.tp)}</td><td>${esc(x.indikator)}</td>
       <td>${t.pertemuan.map((p, i) => p.tp.includes(x.kode) ? 'P' + (i + 1) : '').filter(Boolean).join(', ')}</td></tr>`).join('')}
     </tbody></table></div>
     <h3>Pertanyaan pemantik</h3><ul>${t.pemantik.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
