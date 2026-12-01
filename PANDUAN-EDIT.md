@@ -12,7 +12,7 @@ Buka `index.html` langsung di browser (tidak perlu server). Setelah mengedit fil
 | Soal kuis evaluasi | `js/data.js` → `QUIZ` |
 | Durasi (menit per JP, JP per pertemuan) | `js/data.js` → `PROGRAM` |
 | Capaian Pembelajaran (satu rumusan CP) | `js/data.js` → `CP.capaian` |
-| Tujuan pembelajaran (TP) + indikator per topik | `js/data.js` → `tp:` di tiap topik |
+| Tujuan pembelajaran (1 TP per materi) + indikatornya | `js/data.js` → `tp: { kode, tp, indikator: [...] }` di tiap topik; pertemuan memakai `ind: [nomor indikator]` |
 | Rencana pertemuan (pendahuluan/inti/penutup) | `js/data.js` → `pertemuan:` di tiap topik, dan `EVALUASI` |
 | Menu navigasi, judul tab, footer, favicon | `index.html` |
 | Warna, font, tombol, kartu, animasi umum, transisi halaman | `css/base.css` (bagian `:root` untuk warna) |
@@ -86,8 +86,8 @@ browser lama/Safari iOS; buat ulang dari SVG bila logonya diganti.
 (`list`, `code`, dan `tip` boleh dihapus jika tidak perlu). Daftar isi dibuat otomatis.
 
 **Ubah jumlah pertemuan** — tambah/hapus objek di `pertemuan:` pada topik. Durasi (JP & menit),
-tabel rencana pertemuan, dan angka di beranda dihitung otomatis. Kolom `tp: ['1.1', ...]`
-menghubungkan pertemuan dengan tujuan pembelajaran di tabel keselarasan CP–TP.
+tabel rencana pertemuan, dan angka di beranda dihitung otomatis. Kolom `ind: [1, 2]`
+menandai indikator TP mana yang dilatih pada pertemuan itu (tampil di tab "CP & Tujuan").
 
 **Atur jarak & lebar layout** — di `:root` `css/base.css`:
 `--container` (lebar maksimum konten, 1120px), `--gutter` (jarak tepi layar),
@@ -100,7 +100,7 @@ dan `ARP` (pola melodi). Musik baru berbunyi setelah pengunjung mengklik/menekan
 apa pun (aturan browser), dan bisa dimatikan lewat tombol not balok di header.
 
 **Browser masih menampilkan versi lama?** Naikkan angka `?v=…` pada semua tautan
-`css/…` dan `js/…` di `index.html` (misalnya `?v=20261208` → `?v=20261209`).
+`css/…` dan `js/…` di `index.html` (misalnya `?v=20261209` → `?v=20261210`).
 
 **Menambah atau mengubah soal** — ada tiga bank soal terpisah di `js/data.js` supaya soal tidak berulang:
 `LATIHAN` (halaman Materi), `QBANK` (game Variabel & Percabangan), dan `QUIZ` (Kuis evaluasi).

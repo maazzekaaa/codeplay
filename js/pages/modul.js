@@ -5,7 +5,7 @@ const MTABS = [['info', 'Informasi umum'], ['cp', 'CP & Tujuan'], ['pertemuan', 
 /* satu kartu rencana pertemuan (pendahuluan – inti – penutup) */
 const pertemuanCard = (no, p, t) => `<div class="meet reveal">
   <div class="meet-head"><span class="meet-no">P${no}</span><div><b>Pertemuan ${no}: ${esc(p.judul)}</b>
-    <small>${PROGRAM.jpPerPertemuan} JP · ${PROGRAM.jpPerPertemuan * PROGRAM.menitPerJP} menit${p.tp ? ' · TP ' + p.tp.join(', ') : ''}</small></div></div>
+    <small>${PROGRAM.jpPerPertemuan} JP · ${PROGRAM.jpPerPertemuan * PROGRAM.menitPerJP} menit · TP ${t.tp.kode} (indikator ${p.ind.join(', ')})</small></div></div>
   ${PROGRAM.fase.map(([nama, menit], k) => `<div class="phase"><h4>${icon(['rocket', 'puzzle', 'flag'][k])} ${nama} <span class="muted">(${menit} menit)</span></h4>
     <ul>${p[nama.toLowerCase()].map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}
 </div>`;
@@ -29,12 +29,15 @@ const ModulTabs = {
   },
   cp: t => `<h3>Capaian Pembelajaran</h3>
     <div class="cpbox"><b>${esc(CP.judul)}</b><p>${esc(CP.capaian)}</p></div>
-    <h3>Tujuan pembelajaran</h3><p>${esc(t.tujuan)}</p>
-    <h3>Keselarasan CP – TP – indikator</h3>
-    <p class="muted">Setiap tujuan pembelajaran (TP) di bawah ini diturunkan dari satu CP di atas.</p>
-    <div class="table-scroll"><table class="align"><thead><tr><th>Kode</th><th>Tujuan pembelajaran (TP)</th><th>Indikator ketercapaian</th><th>Pertemuan</th></tr></thead><tbody>
-    ${t.tp.map(x => `<tr><td><span class="cp-tag">TP ${x.kode}</span></td><td>${esc(x.tp)}</td><td>${esc(x.indikator)}</td>
-      <td>${t.pertemuan.map((p, i) => p.tp.includes(x.kode) ? 'P' + (i + 1) : '').filter(Boolean).join(', ')}</td></tr>`).join('')}
+    <h3>Tujuan pembelajaran (TP ${t.tp.kode})</h3>
+    <div class="cpbox tpbox"><b>TP ${t.tp.kode} · ${esc(t.name)}</b><p>${esc(t.tp.tp)}</p></div>
+    <h3>Alur tujuan pembelajaran</h3>
+    <p class="muted">CP di atas dicapai melalui ${TOPICS.length} TP, satu TP untuk setiap materi, dipelajari berurutan.</p>
+    <ol class="atp">${TOPICS.map(x => `<li class="${x.id === t.id ? 'on' : ''}"><span class="cp-tag">TP ${x.tp.kode}</span><div><b>${esc(x.name)}</b><span>${esc(x.tp.tp)}</span></div></li>`).join('')}</ol>
+    <h3>Indikator ketercapaian TP ${t.tp.kode}</h3>
+    <div class="table-scroll"><table class="align"><thead><tr><th>No</th><th>Indikator ketercapaian tujuan pembelajaran</th><th>Pertemuan</th></tr></thead><tbody>
+    ${t.tp.indikator.map((x, k) => `<tr><td><span class="cp-tag">${t.tp.kode}.${k + 1}</span></td><td>${esc(x)}</td>
+      <td>${t.pertemuan.map((p, i) => p.ind.includes(k + 1) ? 'P' + (i + 1) : '').filter(Boolean).join(', ')}</td></tr>`).join('')}
     </tbody></table></div>
     <h3>Pertanyaan pemantik</h3><ul>${t.pemantik.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
     <h3>Produk</h3><p>${esc(t.produk)}</p>`,
@@ -59,7 +62,7 @@ const ModulTabs = {
 /* tabel rencana seluruh pertemuan (halaman daftar modul) */
 function programTable() {
   let no = 0;
-  const rows = TOPICS.flatMap(t => t.pertemuan.map(p => `<tr><td>${++no}</td><td><a href="#/modul/${t.id}/pertemuan">${icon(t.icon)} ${esc(t.short)}</a></td><td>${esc(p.judul)}</td><td>${p.tp.join(', ')}</td><td>${PROGRAM.jpPerPertemuan} JP</td></tr>`));
+  const rows = TOPICS.flatMap(t => t.pertemuan.map(p => `<tr><td>${++no}</td><td><a href="#/modul/${t.id}/pertemuan">${icon(t.icon)} ${esc(t.short)}</a></td><td>${esc(p.judul)}</td><td>TP ${t.tp.kode}</td><td>${PROGRAM.jpPerPertemuan} JP</td></tr>`));
   rows.push(`<tr><td>${++no}</td><td>${icon('quiz')} Evaluasi</td><td>${esc(EVALUASI.judul)}</td><td>Semua</td><td>${PROGRAM.jpPerPertemuan} JP</td></tr>`);
   const d = durasi(no);
   return `<div class="table-scroll"><table class="align"><thead><tr><th>Ke-</th><th>Topik</th><th>Kegiatan</th><th>TP</th><th>Waktu</th></tr></thead>
@@ -76,7 +79,7 @@ Router.add('modul', {
         <div class="summary reveal">
           <div>${icon('clock')}<b>${durasi(totalPertemuan()).jp} JP</b><span>${durasi(totalPertemuan()).menit} menit</span></div>
           <div>${icon('library')}<b>${totalPertemuan()} pertemuan</b><span>${TOPICS.length} topik × 2 + 1 evaluasi</span></div>
-          <div>${icon('target')}<b>${TOPICS.reduce((s, t) => s + t.tp.length, 0)} TP</b><span>selaras CP Fase D</span></div>
+          <div>${icon('target')}<b>${TOPICS.length} TP</b><span>1 TP per materi, selaras CP</span></div>
         </div>
         <div class="grid4">${TOPICS.map(x => `
           <a class="tcard c-${x.color} reveal" href="#/modul/${x.id}"><div class="head"><span class="no">${x.no}</span><span class="ticon">${icon(x.icon)}</span></div>

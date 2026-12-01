@@ -25,12 +25,14 @@ Router.add('materi', {
           <p class="lead">${esc(t.fokus)}</p>
           <div class="meta-row">
             <span class="meta">${icon('clock')} ${durasi(t.pertemuan.length).teks}</span>
-            <span class="meta">${icon('target')} ${t.tp.length} tujuan pembelajaran</span>
+            <span class="meta">${icon('target')} TP ${t.tp.kode}</span>
             <span class="meta">${icon('book')} ${t.materi.length} bagian materi</span>
           </div>
           <details class="goals" open>
-            <summary>${icon('target')} Setelah mempelajari topik ini, kamu mampu:</summary>
-            <ol>${t.tp.map(x => `<li><b>${x.kode}</b> ${esc(x.tp)}</li>`).join('')}</ol>
+            <summary>${icon('target')} Tujuan pembelajaran (TP ${t.tp.kode})</summary>
+            <p class="goal-tp">${esc(t.tp.tp)}</p>
+            <p class="goal-sub">Kamu dikatakan berhasil bila mampu:</p>
+            <ol>${t.tp.indikator.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
           </details>
           ${t.materi.map((m, i) => `<section class="msec reveal" id="s${i}"><h3><span class="n">${i + 1}</span>${esc(m.h)}</h3>${materiBody(m)}</section>`).join('')}
           <section class="msec reveal" id="s${n0}">

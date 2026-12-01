@@ -79,3 +79,8 @@
   .latihan-box .qcard{padding:var(--s3) var(--s2);border-width:2px}
   .latihan-start{padding:var(--s3)}
 }
+
+/* tujuan pembelajaran tunggal + indikator */
+.goal-tp{margin:.6rem 0 0;font-weight:600;line-height:1.55}
+.goal-sub{margin:.7rem 0 0;font-size:.85rem;font-weight:800;color:var(--muted)}
+.goals ol{margin-top:.3rem}

@@ -54,19 +54,20 @@ const TOPICS = [
     fokus: 'Menyusun langkah-langkah logis untuk menyelesaikan masalah.',
     game: 'Logic Maze', gameDesc: 'Susun instruksi arah agar robot sampai ke bendera tujuan.',
     produk: 'Urutan instruksi dan flowchart sederhana.',
-    tujuan: 'Peserta didik mampu menjelaskan konsep algoritma, memecah masalah menjadi langkah kecil, menyusun langkah penyelesaian secara runtut, dan merepresentasikannya dalam bentuk pseudocode atau flowchart.',
-    tp: [
-      { kode: '1.1', tp: 'Menjelaskan pengertian dan ciri-ciri algoritma menggunakan contoh kehidupan sehari-hari.', indikator: 'Menyebutkan minimal 3 ciri algoritma yang baik dan memberi 1 contoh algoritma sehari-hari.' },
-      { kode: '1.2', tp: 'Memecah masalah besar menjadi langkah-langkah kecil (dekomposisi).', indikator: 'Menguraikan satu kegiatan (mis. berangkat sekolah) menjadi minimal 6 langkah berurutan.' },
-      { kode: '1.3', tp: 'Menyusun urutan instruksi yang runtut dan tepat untuk menyelesaikan masalah sederhana.', indikator: 'Menyelesaikan Logic Maze level 1–3 tanpa menabrak tembok.' },
-      { kode: '1.4', tp: 'Merepresentasikan algoritma dalam bentuk pseudocode dan flowchart dengan simbol yang tepat.', indikator: 'Menggambar flowchart dengan simbol mulai/selesai, proses, dan input/output yang benar.' }
-    ],
+    /* satu tujuan pembelajaran (TP) untuk materi ini, diturunkan dari CP; indikator = ukuran ketercapaiannya */
+    tp: { kode: '1', tp: 'Peserta didik mampu menerapkan dekomposisi dan menyusun algoritma berupa urutan instruksi yang runtut untuk menyelesaikan persoalan sehari-hari, serta merepresentasikannya dalam bentuk deskriptif, pseudocode, atau flowchart.',
+      indikator: [
+        'Menjelaskan pengertian algoritma dan menyebutkan minimal 3 ciri algoritma yang baik beserta 1 contoh dari kehidupan sehari-hari.',
+        'Menguraikan satu kegiatan sehari-hari (mis. berangkat sekolah) menjadi minimal 6 langkah berurutan (dekomposisi).',
+        'Menyusun urutan instruksi yang runtut sehingga robot menyelesaikan Logic Maze level 1–3 tanpa menabrak tembok.',
+        'Menuliskan algoritma dalam bentuk pseudocode dan flowchart dengan simbol mulai/selesai, proses, dan input/output yang benar.'
+      ] },
     pertemuan: [
-      { judul: 'Mengenal algoritma dan dekomposisi', tp: ['1.1', '1.2', '1.3'],
+      { judul: 'Mengenal algoritma dan dekomposisi', ind: [1, 2, 3],
         pendahuluan: ['Salam, doa, presensi.', 'Pertanyaan pemantik: apa yang terjadi bila langkah membuat mi instan diacak?', 'Guru menyampaikan tujuan pembelajaran pertemuan ini.'],
         inti: ['Siswa membaca materi 1–3 (pengertian, ciri, dekomposisi) di CODEPLAY.', 'Diskusi kelompok: memecah kegiatan "berangkat sekolah" menjadi langkah kecil.', 'Siswa memainkan Logic Maze level 1–2 dan mencatat urutan instruksinya.', 'Perwakilan kelompok mempresentasikan rute yang ditemukan.'],
         penutup: ['Guru dan siswa menyimpulkan ciri algoritma yang baik.', 'Refleksi singkat: langkah mana yang paling sulit diurutkan?'] },
-      { judul: 'Pseudocode dan flowchart', tp: ['1.3', '1.4'],
+      { judul: 'Pseudocode dan flowchart', ind: [3, 4],
         pendahuluan: ['Mengulas Logic Maze pertemuan lalu.', 'Pertanyaan pemantik: bagaimana menjelaskan rute ke kelas kepada teman baru?'],
         inti: ['Siswa membaca materi pseudocode dan simbol flowchart.', 'Guru mencontohkan flowchart "membuat teh".', 'Siswa memainkan Logic Maze level 3 (mencari rute terpendek).', 'Siswa mengerjakan LKPD nomor 1–3.'],
         penutup: ['Umpan balik pada flowchart siswa.', 'Latihan soal di halaman materi dan refleksi.'] }
@@ -115,19 +116,20 @@ const TOPICS = [
     fokus: 'Memahami nilai, variabel, tipe data, serta operasi dasar.',
     game: 'Variable Challenge', gameDesc: 'Tebak nilai variabel setelah operasi dijalankan.',
     produk: 'Tabel penelusuran nilai variabel dan hasil operasi.',
-    tujuan: 'Peserta didik mampu menjelaskan konsep variabel dan tipe data, menelusuri perubahan nilai variabel, serta menghitung ekspresi dengan operator aritmetika sesuai urutan operasi.',
-    tp: [
-      { kode: '2.1', tp: 'Menjelaskan konsep variabel dan memberi nama variabel yang bermakna sesuai aturan.', indikator: 'Membuat 3 variabel dengan nama yang benar dan menjelaskan isinya.' },
-      { kode: '2.2', tp: 'Membedakan tipe data bilangan bulat, desimal, teks, dan boolean.', indikator: 'Mengelompokkan 8 contoh nilai ke tipe data yang tepat.' },
-      { kode: '2.3', tp: 'Menelusuri perubahan nilai variabel setelah beberapa langkah penugasan.', indikator: 'Mengisi tabel penelusuran dan menentukan nilai akhir variabel dengan benar.' },
-      { kode: '2.4', tp: 'Menghitung ekspresi menggunakan operator aritmetika sesuai urutan operasi.', indikator: 'Menjawab benar minimal 7 dari 10 soal Variable Challenge.' }
-    ],
+    /* satu tujuan pembelajaran (TP) untuk materi ini, diturunkan dari CP; indikator = ukuran ketercapaiannya */
+    tp: { kode: '2', tp: 'Peserta didik mampu menuliskan dan menelusuri program sederhana yang menggunakan variabel dan operator aritmetika untuk menentukan perubahan nilai dan hasil akhir program.',
+      indikator: [
+        'Membuat minimal 3 variabel dengan nama yang bermakna sesuai aturan dan menjelaskan isinya.',
+        'Mengelompokkan 8 contoh nilai ke tipe data yang tepat (bilangan bulat, desimal, teks, boolean).',
+        'Mengisi tabel penelusuran dan menentukan nilai akhir variabel setelah beberapa langkah penugasan.',
+        'Menghitung ekspresi dengan operator aritmetika sesuai urutan operasi (benar minimal 7 dari 10 soal Variable Challenge).'
+      ] },
     pertemuan: [
-      { judul: 'Variabel dan tipe data', tp: ['2.1', '2.2'],
+      { judul: 'Variabel dan tipe data', ind: [1, 2],
         pendahuluan: ['Salam, doa, presensi.', 'Pertanyaan pemantik: bagaimana game "mengingat" skor terbarumu?', 'Guru menyampaikan tujuan pembelajaran.'],
         inti: ['Siswa membaca materi variabel, aturan penamaan, dan tipe data.', 'Permainan kotak berlabel: siswa "menyimpan" kartu angka di kotak bernama.', 'Diskusi: mengelompokkan contoh nilai ke tipe data.', 'Siswa mengerjakan LKPD nomor 1–2.'],
         penutup: ['Menyimpulkan perbedaan nama variabel dan nilainya.', 'Refleksi singkat.'] },
-      { judul: 'Penugasan, penelusuran, dan operator', tp: ['2.3', '2.4'],
+      { judul: 'Penugasan, penelusuran, dan operator', ind: [3, 4],
         pendahuluan: ['Mengulas tipe data.', 'Pertanyaan pemantik: mengapa 2 + 3 × 4 tidak sama dengan 20?'],
         inti: ['Siswa membaca materi penugasan, tabel penelusuran, dan operator.', 'Guru mencontohkan penelusuran nilai dengan tabel.', 'Siswa memainkan Variable Challenge.', 'Siswa mengerjakan LKPD nomor 3–4.'],
         penutup: ['Umpan balik pada kesalahan urutan operasi.', 'Latihan soal di halaman materi dan refleksi.'] }
@@ -176,19 +178,20 @@ const TOPICS = [
     fokus: 'Mengambil keputusan berdasarkan kondisi.',
     game: 'Decision Challenge', gameDesc: 'Tentukan hasil keputusan berdasarkan kondisi yang diberikan.',
     produk: 'Diagram keputusan dan aturan percabangan sederhana.',
-    tujuan: 'Peserta didik mampu menentukan nilai suatu kondisi, menentukan hasil percabangan, menggunakan operator logika, dan menyusun percabangan bertingkat untuk situasi sederhana.',
-    tp: [
-      { kode: '3.1', tp: 'Menentukan nilai benar atau salah dari suatu kondisi menggunakan operator pembanding.', indikator: 'Menentukan dengan benar nilai 6 kondisi pembanding.' },
-      { kode: '3.2', tp: 'Menentukan hasil program percabangan JIKA–MAKA–LAINNYA.', indikator: 'Menjawab benar minimal 7 dari 10 soal Decision Challenge.' },
-      { kode: '3.3', tp: 'Menggunakan operator logika DAN, ATAU, dan TIDAK dalam kondisi.', indikator: 'Melengkapi tabel kebenaran DAN dan ATAU dengan benar.' },
-      { kode: '3.4', tp: 'Menyusun percabangan bertingkat dan diagram keputusan untuk masalah sehari-hari.', indikator: 'Membuat aturan konversi nilai angka ke huruf (A/B/C) yang tepat.' }
-    ],
+    /* satu tujuan pembelajaran (TP) untuk materi ini, diturunkan dari CP; indikator = ukuran ketercapaiannya */
+    tp: { kode: '3', tp: 'Peserta didik mampu menuliskan dan menelusuri program percabangan (JIKA–MAKA–LAINNYA) dengan kondisi yang memakai operator pembanding dan operator logika untuk mengambil keputusan dalam persoalan sehari-hari.',
+      indikator: [
+        'Menentukan nilai benar/salah dari 6 kondisi yang memakai operator pembanding.',
+        'Menentukan hasil program JIKA–MAKA–LAINNYA (benar minimal 7 dari 10 soal Decision Challenge).',
+        'Melengkapi tabel kebenaran operator logika DAN, ATAU, dan TIDAK dengan benar.',
+        'Menyusun percabangan bertingkat dengan tepat, mis. aturan konversi nilai angka ke huruf (A/B/C).'
+      ] },
     pertemuan: [
-      { judul: 'Kondisi dan JIKA–MAKA–LAINNYA', tp: ['3.1', '3.2'],
+      { judul: 'Kondisi dan JIKA–MAKA–LAINNYA', ind: [1, 2],
         pendahuluan: ['Salam, doa, presensi.', 'Pertanyaan pemantik: apa yang kamu lakukan jika hujan, dan jika cerah?', 'Guru menyampaikan tujuan pembelajaran.'],
         inti: ['Siswa membaca materi kondisi, operator pembanding, dan JIKA–MAKA–LAINNYA.', 'Permainan "lampu lalu lintas": siswa bereaksi sesuai kondisi yang disebut guru.', 'Siswa memainkan Decision Challenge.', 'Siswa mengerjakan LKPD nomor 1.'],
         penutup: ['Menyimpulkan cara kerja percabangan.', 'Refleksi singkat.'] },
-      { judul: 'Operator logika dan percabangan bertingkat', tp: ['3.3', '3.4'],
+      { judul: 'Operator logika dan percabangan bertingkat', ind: [3, 4],
         pendahuluan: ['Mengulas percabangan sederhana.', 'Pertanyaan pemantik: syarat apa saja agar boleh naik wahana?'],
         inti: ['Siswa membaca materi DAN, ATAU, TIDAK, dan percabangan bertingkat.', 'Kelompok melengkapi tabel kebenaran.', 'Siswa menyusun aturan konversi nilai ke huruf dan diagram keputusan.', 'Siswa mengerjakan LKPD nomor 2–4.'],
         penutup: ['Umpan balik pada penggunaan DAN/ATAU dan batas kondisi.', 'Latihan soal di halaman materi dan refleksi.'] }
@@ -236,19 +239,20 @@ const TOPICS = [
     fokus: 'Instruksi berulang dan mengenali pola untuk menyederhanakan langkah.',
     game: 'Loop Challenge', gameDesc: 'Pakai blok ULANGI agar robot sampai tujuan dengan instruksi sesingkat mungkin.',
     produk: 'Rangkaian instruksi perulangan yang efisien.',
-    tujuan: 'Peserta didik mampu mengenali pola instruksi yang berulang, menyusun perulangan dengan jumlah tetap maupun bersyarat, dan membandingkan efisiensi program dengan dan tanpa perulangan.',
-    tp: [
-      { kode: '4.1', tp: 'Mengenali pola instruksi yang berulang dalam suatu masalah (pengenalan pola).', indikator: 'Menandai bagian yang berulang pada 3 rangkaian instruksi.' },
-      { kode: '4.2', tp: 'Menyusun perulangan dengan jumlah tetap (ULANGI n KALI).', indikator: 'Menyelesaikan Loop Challenge level 1–3.' },
-      { kode: '4.3', tp: 'Membandingkan efisiensi program dengan dan tanpa perulangan.', indikator: 'Menghitung jumlah blok sebelum dan sesudah memakai perulangan.' },
-      { kode: '4.4', tp: 'Menjelaskan perulangan bersyarat (ULANGI SELAMA) dan bahaya perulangan tanpa akhir.', indikator: 'Menentukan kapan sebuah perulangan bersyarat berhenti.' }
-    ],
+    /* satu tujuan pembelajaran (TP) untuk materi ini, diturunkan dari CP; indikator = ukuran ketercapaiannya */
+    tp: { kode: '4', tp: 'Peserta didik mampu mengenali pola instruksi yang berulang, lalu menuliskan dan menelusuri program perulangan (ULANGI n KALI dan ULANGI SELAMA) untuk menyelesaikan persoalan secara lebih efisien.',
+      indikator: [
+        'Menandai bagian yang berulang pada 3 rangkaian instruksi (pengenalan pola).',
+        'Menuliskan perulangan ULANGI n KALI sehingga robot menyelesaikan Loop Challenge level 1–3.',
+        'Membandingkan jumlah blok program sebelum dan sesudah memakai perulangan.',
+        'Menentukan kapan perulangan bersyarat (ULANGI SELAMA) berhenti dan mengenali perulangan tanpa akhir.'
+      ] },
     pertemuan: [
-      { judul: 'Pola berulang dan ULANGI n KALI', tp: ['4.1', '4.2', '4.3'],
+      { judul: 'Pola berulang dan ULANGI n KALI', ind: [1, 2, 3],
         pendahuluan: ['Salam, doa, presensi.', 'Pertanyaan pemantik: bagaimana menyuruh temanmu bertepuk tangan 20 kali dengan singkat?', 'Guru menyampaikan tujuan pembelajaran.'],
         inti: ['Siswa membaca materi pola, ULANGI n KALI, dan efisiensi.', 'Gerak berirama: siswa menirukan pola gerakan lalu menuliskannya sebagai blok ULANGI.', 'Siswa memainkan Loop Challenge level 1–2 dan membandingkan jumlah blok.', 'Siswa mengerjakan LKPD nomor 1–2.'],
         penutup: ['Menyimpulkan manfaat perulangan.', 'Refleksi singkat.'] },
-      { judul: 'Perulangan bersarang dan bersyarat', tp: ['4.2', '4.4'],
+      { judul: 'Perulangan bersarang dan bersyarat', ind: [2, 4],
         pendahuluan: ['Mengulas ULANGI n KALI.', 'Pertanyaan pemantik: kapan kamu berhenti mengisi gelas dengan air?'],
         inti: ['Siswa membaca materi perulangan bersarang, bersyarat, dan penghitung.', 'Guru mencontohkan perulangan tanpa akhir dan cara menghentikannya.', 'Siswa memainkan Loop Challenge level 3.', 'Siswa mengerjakan LKPD nomor 3–4.'],
         penutup: ['Umpan balik pada pola yang terlewat.', 'Latihan soal di halaman materi dan refleksi.'] }
