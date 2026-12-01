@@ -1,18 +1,29 @@
 /* ============ Halaman: Progres ============ */
-.pgrid{display:grid;grid-template-columns:260px 1fr;gap:1.5rem;align-items:start}
+.pgrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:var(--s4);align-items:stretch}
+.ring-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);text-align:center}
+.ring-card p{margin:0}
 .big-ring{--p:0;width:200px;height:200px;margin:0 auto;border-radius:50%;border:var(--line);display:grid;place-items:center;
   background:conic-gradient(var(--violet) calc(var(--p)*1%),#fff 0);box-shadow:var(--shadow);transition:--p 1.2s var(--ease)}
 .big-ring b{width:140px;height:140px;border-radius:50%;background:var(--paper);border:var(--line);display:grid;place-items:center;font-size:2.4rem}
-.prow{display:grid;grid-template-columns:150px 1fr auto;gap:1rem;align-items:center;margin:.6rem 0}
-.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-top:1rem}
-.bdg{text-align:center;background:#fff;border:var(--line);border-radius:var(--r);padding:.8rem .5rem;font-size:.85rem;font-weight:800;transition:transform .45s var(--spring),box-shadow .3s}
+.prow{display:grid;grid-template-columns:180px minmax(0,1fr) 150px;gap:var(--s3);align-items:center;margin:var(--s1) 0}
+.prow > span{text-align:right;font-size:.9rem;color:var(--muted);font-weight:700}
+.psec{padding:var(--s3) 0;border-bottom:2px dashed rgba(29,27,58,.18)}
+.psec:first-child{padding-top:0}
+.psec h3{margin:0 0 var(--s1);display:flex;align-items:center;gap:.4rem}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
+.bdg{text-align:center;background:#fff;border:var(--line);border-radius:var(--r);padding:.8rem .5rem;font-size:.85rem;font-weight:800}
 .bdg .e{display:grid;place-items:center;width:3rem;height:3rem;margin:0 auto .4rem;border:var(--line);border-radius:50%;background:#fff;color:var(--violet)}
 .bdg .e .ic{width:1.6rem;height:1.6rem}
-.bdg:not(.locked) .e{background:var(--amber);color:var(--ink);animation:badgeIn .8s var(--spring) both}
-@keyframes badgeIn{from{transform:scale(0) rotate(-90deg)}}
+.bdg:not(.locked) .e{background:var(--amber);color:var(--ink)}
 .bdg.locked{filter:grayscale(1);opacity:.45}
 .bdg:not(.locked){background:var(--amber-soft)}
-.bdg:not(.locked):hover{transform:rotate(-4deg) scale(1.06);box-shadow:4px 4px 0 var(--ink)}
 .prow .meter i{transition:width 1.2s var(--smooth)}
-.card h3 .ic,.card h2 .ic{color:var(--violet)}
-@media (max-width:820px){.pgrid{grid-template-columns:1fr}.prow{grid-template-columns:1fr}}
+.pgrid .card h2 .ic,.pgrid + .card h3 .ic{color:var(--violet)}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}}
+@media (max-width:600px){.prow{grid-template-columns:1fr auto;row-gap:.3rem}.prow .meter{grid-column:1 / -1;grid-row:2}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* interaksi */
+.bdg:not(.locked):hover{transform:translateY(-3px) rotate(-2deg);box-shadow:4px 4px 0 var(--ink)}
+.bdg .e{transition:transform .25s ease}
+.bdg:not(.locked):hover .e{transform:scale(1.1)}
+.bdg{transition:transform .2s ease,box-shadow .2s ease}

@@ -106,31 +106,6 @@ UI.afterRender = root => {
   requestAnimationFrame(() => requestAnimationFrame(() => $$('[data-w]', root).forEach(el => { el.style.width = el.dataset.w + '%'; })));
 };
 
-/* ---- efek ripple saat tombol ditekan ---- */
-document.addEventListener('pointerdown', e => {
-  const el = e.target.closest('button, .btn, .tab, #nav a, .pager a');
-  if (!el || el.disabled || reduceMotion()) return;
-  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-  el.classList.add('has-ripple');
-  const r = el.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2.2, rp = document.createElement('span');
-  rp.className = 'ripple';
-  rp.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-  el.appendChild(rp);
-  rp.addEventListener('animationend', () => rp.remove(), { once: true });
-});
-
-/* ---- efek miring 3D mengikuti kursor (elemen ber-class .tilt) ---- */
-document.addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse' || reduceMotion()) return;
-  const el = e.target.closest('.tilt');
-  $$('.tilt.tilting').forEach(t => { if (t !== el) { t.classList.remove('tilting'); t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); } });
-  if (!el) return;
-  const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-  el.classList.add('tilting');
-  el.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
-  el.style.setProperty('--mx', (x + .5) * 100 + '%'); el.style.setProperty('--my', (y + .5) * 100 + '%');
-}, { passive: true });
-
 /* tombol "Salin" pada blok kode (delegasi, cukup dipasang sekali) */
 document.addEventListener('click', e => {
   const b = e.target.closest('.copy'); if (!b) return;
@@ -159,6 +134,10 @@ UI.initChrome = () => {
     toTop.classList.toggle('show', scrollY > 600);
   }, { passive: true });
   window.addEventListener('resize', UI.moveNavIndicator);
+  // tinggi navbar disimpan sebagai --header-h (dipakai daftar isi yang menempel)
+  const setHeaderH = () => document.documentElement.style.setProperty('--header-h', $('.top').offsetHeight + 'px');
+  setHeaderH(); window.addEventListener('resize', setHeaderH);
+  if ('ResizeObserver' in window) new ResizeObserver(setHeaderH).observe($('.top'));
   // posisikan indikator setelah font selesai dimuat
   if (document.fonts) document.fonts.ready.then(UI.moveNavIndicator);
 };

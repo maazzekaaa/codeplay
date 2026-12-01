@@ -58,7 +58,6 @@ const QuizEngine = (() => {
       if (ok) { score++; streak++; } else streak = 0;
       results.push({ topic: q.topic, ok, q: q.q });
       UI.sfx(ok ? 'good' : 'bad');
-      if (ok && el) UI.burstFrom(el, 24);
       const st = $('#streak');
       if (streak >= 2) { st.hidden = false; $('span', st).textContent = `${streak} beruntun`; st.classList.remove('bump'); void st.offsetWidth; st.classList.add('bump'); }
       else st.hidden = true;
@@ -67,9 +66,8 @@ const QuizEngine = (() => {
       $('#nxt').innerHTML = `<div class="actions"><button id="go">${i + 1 < n ? 'Lanjut ' + icon('right') : icon('flag') + ' Lihat hasil'}</button></div>`;
       $('#go').focus({ preventScroll: true });
       $('#go').onclick = () => {
-        const card = $('.qcard', box);
         const next = () => { i++; i < n ? show() : end(); };
-        if (card && !reduceMotion()) { card.classList.add('leave'); setTimeout(next, 220); } else next();
+        next();
       };
     }
     function end() {

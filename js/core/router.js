@@ -32,6 +32,7 @@ const Router = {
     if (document.startViewTransition && !reduceMotion() && !document.hidden) {
       document.documentElement.classList.toggle('vt-back', this.isBack());
       const vt = document.startViewTransition(swap);
+      [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {}));  // transisi yang dilewati bukan error
       // pengaman: bila transisi tertahan (tab di latar belakang, dsb.), tetap tampilkan halaman
       setTimeout(() => { if (!ran) { if (vt.skipTransition) vt.skipTransition(); swap(); } }, 400);
     } else {

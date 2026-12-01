@@ -13,10 +13,9 @@ Router.add('beranda', {
 
     app.innerHTML = `
     <section class="hero">
-      <div class="floaters" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i></div>
       <div class="hero-text">
-        <span class="tag">SMP Kelas VII · Informatika</span>
-        <h1 style="margin-top:.8rem"><span class="word">Belajar</span> <span class="word">logika</span> <span class="word">pemrograman</span> <span class="hl">sambil bermain</span></h1>
+        <span class="tag">SMP Kelas IX · Informatika</span>
+        <h1 style="margin-top:.8rem">Belajar logika pemrograman <span class="hl">sambil bermain</span></h1>
         <p class="lead">Bukan hafalan syntax. Di CODEPLAY kamu belajar berpikir runtut lewat penjelasan singkat, game, latihan, dan kuis.</p>
         <div class="actions">
           <a class="btn big" href="${pct ? nx.href : '#/materi/algo'}">${pct ? 'Lanjutkan belajar' : 'Mulai belajar'} ${icon('right')}</a>
@@ -40,26 +39,27 @@ Router.add('beranda', {
       <div class="stats">
         <div class="stat reveal"><b data-count="4">0</b><span>topik materi</span></div>
         <div class="stat reveal"><b data-count="4">0</b><span>game interaktif</span></div>
+        <div class="stat reveal"><b data-count="${totalPertemuan()}">0</b><span>pertemuan · ${durasi(totalPertemuan()).jp} JP</span></div>
         <div class="stat reveal"><b data-count="${starsTotal}">0</b><span>bintang kamu</span></div>
         <div class="stat reveal"><b data-count="${pct}" data-suffix="%">0</b><span>progres belajar</span></div>
       </div>
 
-      <h2 class="sec-title reveal">4 topik, 4 game</h2>
+      <div class="sec-head reveal"><h2 class="sec-title">4 topik, 4 game</h2><p>Mulai dari topik 1, lalu lanjut berurutan.</p></div>
       <div class="grid4">
         ${TOPICS.map(t => `
-        <a class="tcard tilt c-${t.color} reveal" href="#/materi/${t.id}">
+        <a class="tcard c-${t.color} reveal" href="#/materi/${t.id}">
           ${P.materi[t.id] && gameDone(t.id) ? `<span class="badge-done">${icon('check')} Tuntas</span>` : ''}
           <div class="head"><span class="no">${t.no}</span><span class="ticon">${icon(t.icon)}</span></div>
           <h3>${esc(t.name)}</h3>
-          <p>${esc(t.fokus)}</p>
-          <span class="tag">${icon('gamepad')} ${esc(t.game)}</span>
+          <p class="desc">${esc(t.fokus)}</p>
+          <ul class="cmeta"><li>${icon('gamepad')} ${esc(t.game)}</li><li>${icon('clock')} ${durasi(t.pertemuan.length).teks}</li></ul>
           <span class="go">Pelajari ${icon('right')}</span>
         </a>`).join('')}
       </div>
 
-      <h2 class="sec-title reveal">Cara belajar</h2>
+      <div class="sec-head reveal"><h2 class="sec-title">Cara belajar</h2><p>Empat langkah di setiap topik.</p></div>
       <ol class="steps">
-        ${STEPS.map(([ic, h, p]) => `<li class="reveal"><span class="ico">${icon(ic)}</span><b>${h}</b><br>${p}</li>`).join('')}
+        ${STEPS.map(([ic, h, p]) => `<li class="reveal"><span class="ico">${icon(ic)}</span><b>${h}</b><p>${p}</p></li>`).join('')}
       </ol>
     </section>`;
 
@@ -82,22 +82,14 @@ Router.add('beranda', {
     };
     const tick = () => {
       paint();
-      const wait = i === PATH.length - 1 ? 1800 : 620;
+      const wait = i === PATH.length - 1 ? 2200 : 800;
       i = i >= PATH.length - 1 ? 0 : i + 1;
       timer = setTimeout(tick, wait);
     };
     if (reduceMotion()) { i = 0; paint(); } else tick();
 
-    // parallax ringan pada ilustrasi mengikuti kursor
-    const art = $('#heroArt');
-    const onMove = e => {
-      if (reduceMotion() || e.pointerType !== 'mouse') return;
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      art.style.setProperty('--px', (x * 18).toFixed(1) + 'px'); art.style.setProperty('--py', (y * 14).toFixed(1) + 'px');
-    };
     const onResize = () => place(Math.max(0, i - 1), true);
-    window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('resize', onResize);
-    Router.onLeave(() => { clearTimeout(timer); window.removeEventListener('pointermove', onMove); window.removeEventListener('resize', onResize); });
+    Router.onLeave(() => { clearTimeout(timer); window.removeEventListener('resize', onResize); });
   }
 });

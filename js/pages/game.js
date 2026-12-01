@@ -26,13 +26,15 @@ Router.add('game', {
         <div class="grid4">
           ${TOPICS.map(x => {
             const st = gameStatus(x);
-            return `<div class="card c-${x.color} gcard tilt reveal">
+            return `<div class="card c-${x.color} gcard reveal">
               <span class="tag">Topik ${x.no}</span>
-              <h3 style="margin:.2rem 0"><span class="gicon">${icon(x.icon)}</span> ${esc(x.game)}</h3>
-              <p>${esc(x.gameDesc)}</p>
-              <div class="meter"><i data-w="${Math.round(st.pct)}"></i></div>
-              <p class="muted" style="margin:0;font-size:.9rem">${st.text}</p>
-              <a class="btn" href="#/game/${x.id}">${st.pct ? icon('refresh') + ' Main lagi' : icon('play') + ' Main'}</a>
+              <h3><span class="gicon">${icon(x.icon)}</span> ${esc(x.game)}</h3>
+              <p class="desc">${esc(x.gameDesc)}</p>
+              <div class="gfoot">
+                <div class="gstat"><span>${st.text}</span><b>${Math.round(st.pct)}%</b></div>
+                <div class="meter"><i data-w="${Math.round(st.pct)}"></i></div>
+                <a class="btn" href="#/game/${x.id}">${st.pct ? icon('refresh') + ' Main lagi' : icon('play') + ' Main'}</a>
+              </div>
             </div>`;
           }).join('')}
         </div>

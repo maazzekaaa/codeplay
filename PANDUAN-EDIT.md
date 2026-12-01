@@ -7,6 +7,10 @@ Buka `index.html` langsung di browser (tidak perlu server). Setelah mengedit fil
 | Yang ingin diubah | File |
 |---|---|
 | Teks materi, soal game, soal kuis, level labirin, isi modul ajar | `js/data.js` |
+| Durasi (menit per JP, JP per pertemuan) | `js/data.js` → `PROGRAM` |
+| Capaian Pembelajaran (CP) Fase D | `js/data.js` → `CP` |
+| Tujuan pembelajaran (TP) + indikator per topik | `js/data.js` → `tp:` di tiap topik |
+| Rencana pertemuan (pendahuluan/inti/penutup) | `js/data.js` → `pertemuan:` di tiap topik, dan `EVALUASI` |
 | Menu navigasi, judul tab, footer, favicon | `index.html` |
 | Warna, font, tombol, kartu, animasi umum, transisi halaman | `css/base.css` (bagian `:root` untuk warna) |
 | Tampilan halaman tertentu | `css/pages/<halaman>.css` |
@@ -15,11 +19,41 @@ Buka `index.html` langsung di browser (tidak perlu server). Setelah mengedit fil
 | Game soal & kuis (mesin soal) | `js/games/questions.js` + `css/pages/kuis.css` |
 | Ikon (pengganti emoji), gambar robot & bendera | `js/core/icons.js` |
 | Logo di tab browser | `assets/favicon.svg`, `assets/favicon-32.png`, `assets/apple-touch-icon.png` |
-| Notifikasi (toast), suara, confetti, efek ripple/tilt | `js/core/ui.js` |
+| Notifikasi (toast), efek suara, confetti | `js/core/ui.js` |
+| Musik latar (tempo, akor, volume) | `js/core/music.js` → bagian PENGATURAN (`VOLUME`, sekarang 0.18) |
 | Penyimpanan progres & lencana | `js/core/progress.js` |
 | Perpindahan halaman (router) | `js/core/router.js` |
+| Daftar isi materi yang menempel saat scroll | `css/pages/materi.css` (`.toc`) + `js/pages/materi.js` |
 
 Nama halaman: `beranda`, `materi`, `game`, `kuis`, `modul`, `progres`.
+
+## Peta seluruh file
+
+```
+codeplay/
+├── index.html              kerangka halaman: navbar, footer, urutan pemuatan file
+├── PANDUAN-EDIT.md         panduan ini
+├── assets/                 logo & favicon
+├── css/
+│   ├── base.css            warna, spasi, navbar, tombol, kartu, animasi umum
+│   └── pages/              gaya khusus tiap halaman
+│       ├── beranda.css  materi.css  game.css  kuis.css  modul.css  progres.css
+└── js/
+    ├── data.js             ★ SEMUA ISI: materi, CP/TP, pertemuan, soal, level labirin
+    ├── main.js             titik mulai aplikasi
+    ├── core/               mesin inti (jarang perlu diubah)
+    │   ├── utils.js        fungsi bantu kecil
+    │   ├── icons.js        ikon SVG, gambar robot & bendera
+    │   ├── progress.js     simpan progres & lencana
+    │   ├── ui.js           notifikasi, efek suara, confetti, perilaku navbar
+    │   ├── music.js        musik latar
+    │   └── router.js       perpindahan halaman
+    ├── games/
+    │   ├── maze.js         game labirin (Logic Maze & Loop Challenge)
+    │   └── questions.js    mesin soal (Variable/Decision Challenge & Kuis)
+    └── pages/              tampilan tiap halaman
+        ├── beranda.js  materi.js  game.js  kuis.js  modul.js  progres.js
+```
 
 ## Resep cepat
 
@@ -41,3 +75,24 @@ Transisi antar halaman ada di bagian "transisi antar halaman" (`::view-transitio
 
 **Ganti logo tab browser** — edit `assets/favicon.svg` (SVG biasa). Versi PNG dipakai
 browser lama/Safari iOS; buat ulang dari SVG bila logonya diganti.
+
+**Tambah bagian materi** — di `js/data.js`, tambahkan objek ke `materi:` pada topik:
+`{ h: 'Judul', p: 'Paragraf', list: ['poin 1', 'poin 2'], code: 'contoh kode', tip: 'catatan penting' }`
+(`list`, `code`, dan `tip` boleh dihapus jika tidak perlu). Daftar isi dibuat otomatis.
+
+**Ubah jumlah pertemuan** — tambah/hapus objek di `pertemuan:` pada topik. Durasi (JP & menit),
+tabel rencana pertemuan, dan angka di beranda dihitung otomatis. Kolom `tp: ['1.1', ...]`
+menghubungkan pertemuan dengan tujuan pembelajaran di tabel keselarasan CP–TP.
+
+**Atur jarak & lebar layout** — di `:root` `css/base.css`:
+`--container` (lebar maksimum konten, 1120px), `--gutter` (jarak tepi layar),
+dan skala spasi `--s1`…`--s7` (0,5rem → 4,5rem). Semua halaman memakai nilai ini,
+jadi mengubahnya di satu tempat akan merapikan seluruh situs.
+
+**Ubah musik latar** — buka `js/core/music.js`, bagian PENGATURAN:
+`TEMPO` (kecepatan), `VOLUME` (0–1), `CHORDS` (urutan akor, angka MIDI; 60 = C tengah),
+dan `ARP` (pola melodi). Musik baru berbunyi setelah pengunjung mengklik/menekan tombol
+apa pun (aturan browser), dan bisa dimatikan lewat tombol not balok di header.
+
+**Browser masih menampilkan versi lama?** Naikkan angka `?v=…` pada semua tautan
+`css/…` dan `js/…` di `index.html` (misalnya `?v=20261202` → `?v=20261203`).

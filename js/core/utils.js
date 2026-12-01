@@ -12,5 +12,10 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DIRS = { U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1] };
 const ARW = { U: '↑', D: '↓', L: '←', R: '→' };
+/* isi satu bagian materi: paragraf, daftar poin, kode, dan catatan penting */
+const materiBody = m => `<p>${esc(m.p)}</p>`
+  + (m.list ? `<ul class="mlist">${m.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
+  + (m.code ? codeBlock(m.code) : '')
+  + (m.tip ? `<div class="tip">${icon('bulb')}<p>${esc(m.tip)}</p></div>` : '');
 /* blok kode dengan tombol salin */
 const codeBlock = code => `<div class="codebox"><pre class="code">${esc(code)}</pre><button class="copy" type="button">${icon('copy')}<span>Salin</span></button></div>`;

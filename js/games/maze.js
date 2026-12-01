@@ -116,6 +116,8 @@ const MazeGame = (() => {
       <div class="stage ${dir ? 'slide-' + (dir > 0 ? 'next' : 'prev') : ''}">
         ${gridHTML()}
         <div class="panel">
+          <div class="panel-box">
+          <span class="panel-label">Kontrol</span>
           <div class="ctrl-row">
             <div class="pad" aria-label="Tombol arah">
               <button class="u" data-d="U" aria-label="Atas">${icon('up')}</button><button class="l" data-d="L" aria-label="Kiri">${icon('left')}</button>
@@ -127,7 +129,9 @@ const MazeGame = (() => {
             </label>
           </div>
           ${isLoop ? `<div class="loopbar" aria-label="Blok perulangan">${[2, 3, 4, 5, 6, 7].map(n => `<button data-r="${n}">ULANGI ${n}× [</button>`).join('')}<button class="close" id="close">] Tutup</button></div>` : ''}
-          <div class="prog ${isLoop ? 'loopy' : ''}" id="prog" aria-live="polite">${progHTML()}</div>
+          </div>
+          <div><span class="panel-label">Program kamu</span>
+          <div class="prog ${isLoop ? 'loopy' : ''}" id="prog" aria-live="polite">${progHTML()}</div></div>
           <div class="runrow">
             <button id="run">${icon('play')} Jalankan</button>
             <button class="alt" id="undo">${icon('backspace')} Hapus terakhir</button>
@@ -162,7 +166,6 @@ const MazeGame = (() => {
       prog.push(tok); UI.sfx('click'); resetPos(); refreshProg();
       const chips = $$('#prog .chip', box), last = chips[chips.length - 1];
       if (last) last.classList.add('fresh');
-      if (tok.t === 'm') { const b = $(`[data-d="${tok.d}"]`, box); b.classList.remove('pressed'); void b.offsetWidth; b.classList.add('pressed'); }
     }
     /* hapus satu blok (dengan animasi); menghapus ULANGI ikut menghapus ] pasangannya */
     function remove(i, el) {
@@ -175,13 +178,10 @@ const MazeGame = (() => {
         }
         prog.splice(i, 1); resetPos(); refreshProg();
       };
-      const chip = el || $$('#prog .chip', box)[i];
-      if (chip && !reduceMotion()) { chip.classList.add('leaving'); setTimeout(doRemove, 160); } else doRemove();
+      doRemove();
     }
     function clearAll() {
-      const chips = $$('#prog .chip', box);
-      chips.forEach((c, k) => { c.style.animationDelay = k * 15 + 'ms'; c.classList.add('leaving'); });
-      setTimeout(() => { prog = []; resetPos(); refreshProg(); setMsg('Program dikosongkan.'); }, reduceMotion() ? 0 : 200 + chips.length * 15);
+      prog = []; resetPos(); refreshProg(); setMsg('Program dikosongkan.');
     }
     const highlight = src => $$('#prog .chip', box).forEach(c => c.classList.toggle('now', +c.dataset.i === src));
 
@@ -211,7 +211,7 @@ const MazeGame = (() => {
         }
         trail.push({ ...pos }); pos = { r: nr, c: nc };
         placeBot(); UI.sfx('step');
-        setTimeout(paintTrail, speed * .45);
+        setTimeout(() => { if ($('#bot')) paintTrail(); }, speed * .45);
         timer = setTimeout(step, speed);
       };
       timer = setTimeout(step, 120);

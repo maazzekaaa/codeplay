@@ -16,14 +16,23 @@ Router.add('materi', {
       <h1>Materi</h1>
       <div class="tabs">${TOPICS.map(x => `<a class="tab c-${x.color} ${x.id === t.id ? 'on' : ''}" href="#/materi/${x.id}">${x.no}. ${esc(x.short)}${P.materi[x.id] ? icon('check') : ''}</a>`).join('')}</div>
       <div class="mlayout c-${t.color}">
-        <nav class="toc" aria-label="Daftar isi">
-          <b>Daftar isi</b>
+        <details class="toc" id="toc" aria-label="Daftar isi" ${matchMedia('(min-width: 861px)').matches ? 'open' : ''}>
+          <summary><b>Daftar isi</b><span class="now" id="tocNow"></span><span class="muted">${secs.length} bagian</span></summary>
           ${secs.map((s, i) => `<a href="#s${i}" data-s="${i}">${i + 1}. ${esc(s)}</a>`).join('')}
-        </nav>
+        </details>
         <article class="card c-${t.color}">
           <h2>${icon(t.icon)} ${esc(t.name)}</h2>
           <p class="lead">${esc(t.fokus)}</p>
-          ${t.materi.map((m, i) => `<section class="msec reveal" id="s${i}"><h3><span class="n">${i + 1}</span>${esc(m.h)}</h3><p>${esc(m.p)}</p>${m.code ? codeBlock(m.code) : ''}</section>`).join('')}
+          <div class="meta-row">
+            <span class="meta">${icon('clock')} ${durasi(t.pertemuan.length).teks}</span>
+            <span class="meta">${icon('target')} ${t.tp.length} tujuan pembelajaran</span>
+            <span class="meta">${icon('book')} ${t.materi.length} bagian materi</span>
+          </div>
+          <details class="goals" open>
+            <summary>${icon('target')} Setelah mempelajari topik ini, kamu mampu:</summary>
+            <ol>${t.tp.map(x => `<li><b>${x.kode}</b> ${esc(x.tp)}</li>`).join('')}</ol>
+          </details>
+          ${t.materi.map((m, i) => `<section class="msec reveal" id="s${i}"><h3><span class="n">${i + 1}</span>${esc(m.h)}</h3>${materiBody(m)}</section>`).join('')}
           <section class="msec reveal" id="s${n0}">
             <h3><span class="n">${n0 + 1}</span>Sekilas dalam Python</h3>
             <p>Ide yang sama ditulis dengan bahasa pemrograman sungguhan:</p>${codeBlock(t.python)}
@@ -87,6 +96,7 @@ Router.add('materi', {
     $$('.toc a', app).forEach(a => a.onclick = e => {
       e.preventDefault();
       $('#s' + a.dataset.s).scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
+      if (!matchMedia('(min-width: 861px)').matches) $('#toc').open = false;
     });
 
     // bar progres baca + sorot bagian aktif di daftar isi
@@ -96,6 +106,7 @@ Router.add('materi', {
       bar.style.width = Math.min(1, Math.max(0, (innerHeight - r.top) / r.height)) * 100 + '%';
       let cur = 0; secEls.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
       links.forEach((l, i) => l.classList.toggle('on', i === cur));
+      const now = $('#tocNow'); if (now) now.textContent = secs[cur] || '';
     };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     Router.onLeave(() => window.removeEventListener('scroll', onScroll));

@@ -8,13 +8,30 @@ Router.add('kuis', {
     <section class="wrap">
       <h1>Kuis / Evaluasi</h1>
       <p class="lead">${QUIZ.length} soal dari keempat topik. Setiap jawaban langsung disertai penjelasan.</p>
-      <div class="quiz-intro">
-        <div class="reveal">${icon('quiz')}<b>${QUIZ.length}</b>soal pilihan ganda</div>
-        <div class="reveal">${icon('target')}<b>${TOPICS.length}</b>topik diuji</div>
-        <div class="reveal">${icon('medal')}<b>${q ? q.best + '/' + q.total : '–'}</b>skor terbaikmu</div>
+      <div id="stage">
+        <div class="quiz-start card">
+          <div class="quiz-main">
+          <div class="quiz-intro">
+            <div>${icon('quiz')}<b>${QUIZ.length}</b><span>soal pilihan ganda</span></div>
+            <div>${icon('target')}<b>${TOPICS.length}</b><span>topik diuji</span></div>
+            <div>${icon('medal')}<b>${q ? q.best + '/' + q.total : '–'}</b><span>skor terbaikmu</span></div>
+          </div>
+          <ul class="quiz-rules">
+            <li>${icon('check')}<span>Pilih satu jawaban; tekan <kbd>1</kbd>–<kbd>4</kbd> untuk memilih lebih cepat.</span></li>
+            <li>${icon('check')}<span>Penjelasan muncul setelah kamu menjawab.</span></li>
+            <li>${icon('check')}<span>Di akhir kuis ada ringkasan nilai per topik.</span></li>
+          </ul>
+          <div class="quiz-cta">
+            <button id="start" class="big">${q ? icon('refresh') + ' Ulangi kuis' : 'Mulai kuis ' + icon('right')}</button>
+            ${q ? `<span class="muted">Hasil terakhir: <b>${q.last}/${q.total}</b></span>` : ''}
+          </div>
+          </div>
+          <aside class="quiz-topics">
+            <span class="panel-label">Topik yang diuji</span>
+            <ul>${TOPICS.map(t => `<li class="c-${t.color}"><span class="ticon">${icon(t.icon)}</span><div><b>${esc(t.short)}</b><small>${QUIZ.filter(x => x.topic === t.id).length} soal</small></div></li>`).join('')}</ul>
+          </aside>
+        </div>
       </div>
-      ${q ? `<p class="muted">Hasil terakhir: <b>${q.last}/${q.total}</b></p>` : ''}
-      <div id="stage"><div class="actions"><button id="start" class="big">${q ? icon('refresh') + ' Ulangi kuis' : 'Mulai kuis ' + icon('right')}</button></div></div>
     </section>`;
 
     $('#start').onclick = () => { UI.sfx('click'); QuizEngine.run($('#stage'), shuffle(QUIZ), {
