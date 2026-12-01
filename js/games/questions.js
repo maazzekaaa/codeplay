@@ -36,7 +36,7 @@ const QuizEngine = (() => {
         $('#f').onsubmit = e => {
           e.preventDefault();
           const inp = $('#ans'), v = inp.value.trim().replace(',', '.');
-          if (v === '' || isNaN(Number(v))) { inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no'); UI.toast('Masukkan jawaban berupa angka', 'bad', 1800); return; }
+          if (v === '' || isNaN(Number(v))) { inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no'); const fb = $('#fb'); fb.className = 'fb bad'; fb.innerHTML = icon('alert') + '<div>Masukkan jawaban berupa <b>angka</b>, misalnya 8.</div>'; return; }
           inp.disabled = true; $('#f button').disabled = true;
           const ok = Number(v) === Number(q.a);
           inp.classList.add(ok ? 'ok' : 'no');

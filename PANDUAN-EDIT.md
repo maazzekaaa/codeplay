@@ -22,7 +22,8 @@ Buka `index.html` langsung di browser (tidak perlu server). Setelah mengedit fil
 | Game soal & kuis (mesin soal) | `js/games/questions.js` + `css/pages/kuis.css` |
 | Ikon (pengganti emoji), gambar robot & bendera | `js/core/icons.js` |
 | Logo di tab browser | `assets/favicon.svg`, `assets/favicon-32.png`, `assets/apple-touch-icon.png` |
-| Notifikasi (toast), efek suara, confetti | `js/core/ui.js` |
+| Notifikasi (lonceng di navbar) | `js/core/notif.js` — kirim pesan dengan `UI.notify('teks', 'good')` |
+| Efek suara, confetti, perilaku navbar | `js/core/ui.js` |
 | Musik latar (tempo, akor, volume) | `js/core/music.js` → bagian PENGATURAN (`VOLUME`, sekarang 0.18) |
 | Penyimpanan progres & lencana | `js/core/progress.js` |
 | Perpindahan halaman (router) | `js/core/router.js` |
@@ -48,7 +49,8 @@ codeplay/
     │   ├── utils.js        fungsi bantu kecil
     │   ├── icons.js        ikon SVG, gambar robot & bendera
     │   ├── progress.js     simpan progres & lencana
-    │   ├── ui.js           notifikasi, efek suara, confetti, perilaku navbar
+    │   ├── ui.js           efek suara, confetti, perilaku navbar
+    │   ├── notif.js        pusat notifikasi (lonceng)
     │   ├── music.js        musik latar
     │   └── router.js       perpindahan halaman
     ├── games/
@@ -98,7 +100,7 @@ dan `ARP` (pola melodi). Musik baru berbunyi setelah pengunjung mengklik/menekan
 apa pun (aturan browser), dan bisa dimatikan lewat tombol not balok di header.
 
 **Browser masih menampilkan versi lama?** Naikkan angka `?v=…` pada semua tautan
-`css/…` dan `js/…` di `index.html` (misalnya `?v=20261202` → `?v=20261203`).
+`css/…` dan `js/…` di `index.html` (misalnya `?v=20261206` → `?v=20261207`).
 
 **Menambah atau mengubah soal** — ada tiga bank soal terpisah di `js/data.js` supaya soal tidak berulang:
 `LATIHAN` (halaman Materi), `QBANK` (game Variabel & Percabangan), dan `QUIZ` (Kuis evaluasi).

@@ -1,23 +1,10 @@
 'use strict';
 /* =========================================================
-   KOMPONEN UI: toast, suara, confetti, animasi & efek interaktif
+   KOMPONEN UI: suara, confetti, animasi & efek interaktif
    ========================================================= */
 const UI = {};
 
-/* ---- toast (notifikasi kecil di pojok kanan bawah) ---- */
-UI.toast = (text, type = 'info', ms = 2800) => {
-  const box = $('#toasts'), el = document.createElement('div');
-  const ic = { good: 'ok', bad: 'no', info: 'info', star: 'star', medal: 'medal' }[type] || 'info';
-  el.className = 'toast ' + type; el.setAttribute('role', 'status');
-  el.innerHTML = `${icon(ic)}<span>${text}</span><i class="toast-time" style="animation-duration:${ms}ms"></i>`;
-  box.appendChild(el);
-  // maksimal 2 notifikasi sekaligus: yang paling lama langsung dihapus
-  const all = $$('.toast:not(.out)', box);
-  all.slice(0, Math.max(0, all.length - 2)).forEach(old => old.remove());
-  const close = () => { el.classList.add('out'); el.addEventListener('animationend', () => el.remove(), { once: true }); };
-  const t = setTimeout(close, ms);
-  el.onclick = () => { clearTimeout(t); close(); };
-};
+/* notifikasi: lihat js/core/notif.js (UI.notify / UI.toast) */
 
 /* ---- suara (Web Audio, tanpa file) ---- */
 const SOUND_KEY = 'codeplay_sound';
@@ -114,8 +101,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('.copy'); if (!b) return;
   const text = b.previousElementSibling.textContent, lbl = $('span', b);
   const done = () => { b.classList.add('copied'); lbl.textContent = 'Tersalin'; UI.sfx('click'); setTimeout(() => { b.classList.remove('copied'); lbl.textContent = 'Salin'; }, 1400); };
-  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => UI.toast('Gagal menyalin', 'bad'));
-  else UI.toast('Peramban tidak mendukung salin otomatis', 'bad');
+  const fail = () => { lbl.textContent = 'Gagal'; setTimeout(() => { lbl.textContent = 'Salin'; }, 1400); };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fail); else fail();
 });
 
 /* ---- perilaku header: ikon, menu mobile, bayangan saat scroll, tombol ke atas ---- */

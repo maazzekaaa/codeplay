@@ -61,7 +61,7 @@ kbd{font-family:var(--mono);font-size:.8em;background:#fff;border:2px solid var(
 .logo-blocks i:nth-child(1){background:var(--violet)}.logo-blocks i:nth-child(2){background:var(--teal)}
 .logo-blocks i:nth-child(3){background:var(--coral)}.logo-blocks i:nth-child(4){background:var(--amber)}
 #nav{position:relative;display:flex;gap:.3rem;flex-wrap:wrap;margin-left:auto}
-#nav a{position:relative;z-index:1;display:flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:700;padding:.35rem .8rem;border-radius:999px;border:2px solid transparent;transition:color .3s var(--smooth),border-color .2s}
+#nav a{position:relative;z-index:1;display:flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:700;padding:.35rem .7rem;border-radius:999px;white-space:nowrap;border:2px solid transparent;transition:color .3s var(--smooth),border-color .2s}
 #nav a:hover{border-color:var(--ink)}
 #nav a.on{color:#fff}
 #nav a.on:hover{border-color:transparent}
@@ -198,26 +198,14 @@ h1 .ic,h2 .ic{color:var(--c,var(--violet))}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
-/* ---------- toast ---------- */
-#toasts{position:fixed;right:1rem;bottom:1rem;z-index:60;display:flex;flex-direction:column;gap:.6rem;align-items:flex-end;pointer-events:none}
-.toast{position:relative;overflow:hidden;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:.6rem;background:#fff;border:var(--line);border-radius:12px;box-shadow:var(--shadow);padding:.65rem 1rem .75rem;font-weight:800;max-width:340px;animation:toastIn .25s ease-out}
-.toast .ic{width:22px;height:22px;flex:none}
-.toast.good .ic{color:var(--good)}.toast.bad .ic{color:var(--bad)}.toast.star .ic,.toast.medal .ic{color:#d99200}
-.toast.star,.toast.medal{background:var(--amber-soft)}
-.toast-time{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--ink);opacity:.25;transform-origin:left;animation:toastTime linear forwards}
-@keyframes toastTime{to{transform:scaleX(0)}}
-.toast.good{background:#d8f6e3}.toast.bad{background:#ffe0e2}.toast.info{background:var(--violet-soft)}
-.toast.out{animation:toastOut .35s var(--smooth) forwards}
-@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes toastOut{to{opacity:0}}
-
 /* ---------- confetti & tombol ke atas ---------- */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
 #toTop{position:fixed;right:1rem;bottom:1rem;z-index:30;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
 #toTop.show{opacity:1;transform:none;pointer-events:auto}
 
 /* ---------- responsif ---------- */
-@media (max-width:860px){
+/* menu jadi tombol ☰ di bawah 1100px agar navbar selalu satu baris */
+@media (max-width:1100px){
   .top{flex-wrap:wrap}
   #menuBtn{display:grid}
   .top{gap:var(--s1);row-gap:0}
@@ -237,7 +225,7 @@ h1 .ic,h2 .ic{color:var(--c,var(--violet))}
   .tab{flex:none;white-space:nowrap}
 }
 @media print{
-  .top,.foot,.actions,.tabs,.skip,#toasts,#toTop{display:none!important}
+  .top,.foot,.actions,.tabs,.skip,#toTop{display:none!important}
   body{background:#fff}
   .card{box-shadow:none}
 }
@@ -325,15 +313,50 @@ input,textarea{transition:box-shadow .2s ease,border-color .2s}
 .opt,.quick .opt{justify-content:flex-start;text-align:left}
 .opt > span:last-child{flex:1}
 /* notifikasi: ringkas; di HP muncul di atas, tepat di bawah navbar */
-.toast{font-size:.95rem;padding:.55rem .9rem .7rem}
 @media (max-width:600px){
-  #toasts{left:var(--s3);right:var(--s3);top:calc(var(--header-h,58px) + var(--s1));bottom:auto;align-items:stretch}
-  .toast{max-width:none;font-size:.88rem;box-shadow:3px 3px 0 var(--ink)}
-  .toast .ic{width:18px;height:18px}
-  #toTop{width:40px;height:40px;right:var(--s3);bottom:var(--s3)}
+        #toTop{width:40px;height:40px;right:var(--s3);bottom:var(--s3)}
 }
 /* tombol Salin tidak menutupi baris kode */
 .codebox .code{padding-top:2.25rem}
 /* kolom isian jawaban mengisi ruang yang tersedia */
 form.inline input{flex:1;min-width:0;max-width:280px}
 form.inline button{flex:none}
+
+/* =========================================================
+   PUSAT NOTIFIKASI (lonceng di navbar) — menggantikan pop-up
+   ========================================================= */
+.notif-wrap{position:relative}
+#notifBtn{position:relative}
+.notif-badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:var(--coral);color:#fff;border:2px solid var(--ink);font-size:.68rem;font-weight:900;line-height:15px;text-align:center}
+#notifBtn.ring-it .ic{animation:bellRing .7s ease}
+@keyframes bellRing{15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}
+.notif-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 2 * var(--s3)));z-index:50;background:#fff;border:var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;animation:pageIn .18s ease-out}
+.notif-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) var(--s3);border-bottom:2px solid var(--ink);background:var(--paper)}
+.notif-head button{padding:.2rem .6rem;font-size:.8rem;box-shadow:2px 2px 0 var(--ink)}
+.notif-list{list-style:none;margin:0;padding:0;max-height:min(60vh,380px);overflow:auto;overscroll-behavior:contain}
+.notif-list li{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s2) var(--s3);border-bottom:1px solid #ebe7f5;font-size:.9rem}
+.notif-list li:last-child{border-bottom:0}
+.notif-list li p{margin:0;font-weight:700;line-height:1.4}
+.notif-list li small{color:var(--muted)}
+.notif-list li .ic{flex:none;margin-top:.15em;color:var(--violet)}
+.notif-list li.good .ic{color:var(--good)}.notif-list li.bad .ic{color:var(--bad)}
+.notif-list li.star .ic,.notif-list li.medal .ic{color:#d99200}
+.notif-list li.unread{background:var(--violet-soft)}
+.notif-list li.empty{color:var(--muted)}
+.notif-list li.empty p{font-weight:700}
+@media (max-width:600px){
+  .notif-wrap{position:static}
+  .notif-panel{position:fixed;left:var(--s3);right:var(--s3);top:calc(var(--header-h,58px) + var(--s1));width:auto}
+}
+/* header HP: pil progres hanya cincin + persen agar semua tombol muat satu baris */
+@media (max-width:480px){
+  .pill{padding:.1rem .45rem .1rem .1rem;gap:.25rem;font-size:.75rem}
+  .pill .ring{width:20px;height:20px}
+  .top-tools{gap:.25rem}
+  .icon-btn{width:32px;height:32px}
+  .icon-btn .ic{width:17px;height:17px}
+}
+@media (max-width:360px){.pill #pillText{display:none}}
+
+/* navbar tidak pernah turun ke baris kedua di layar lebar */
+@media (min-width:1101px){.top{flex-wrap:nowrap}#nav{flex-wrap:nowrap;gap:.15rem}.top-tools{flex:none}}
