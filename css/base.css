@@ -213,7 +213,7 @@ h1 .ic,h2 .ic{color:var(--c,var(--violet))}
 
 /* ---------- confetti & tombol ke atas ---------- */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
-#toTop{position:fixed;left:1rem;bottom:1rem;z-index:30;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
+#toTop{position:fixed;right:1rem;bottom:1rem;z-index:30;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
 #toTop.show{opacity:1;transform:none;pointer-events:auto}
 
 /* ---------- responsif ---------- */
@@ -319,3 +319,21 @@ input,textarea{transition:box-shadow .2s ease,border-color .2s}
   .pill{padding:.1rem .5rem .1rem .15rem}
   .pill .ring{width:22px;height:22px}
 }
+
+/* ---------- perbaikan tata letak (revisi) ---------- */
+/* kotak jawaban selalu rata kiri (tombol umum rata tengah) */
+.opt,.quick .opt{justify-content:flex-start;text-align:left}
+.opt > span:last-child{flex:1}
+/* notifikasi: ringkas; di HP muncul di atas, tepat di bawah navbar */
+.toast{font-size:.95rem;padding:.55rem .9rem .7rem}
+@media (max-width:600px){
+  #toasts{left:var(--s3);right:var(--s3);top:calc(var(--header-h,58px) + var(--s1));bottom:auto;align-items:stretch}
+  .toast{max-width:none;font-size:.88rem;box-shadow:3px 3px 0 var(--ink)}
+  .toast .ic{width:18px;height:18px}
+  #toTop{width:40px;height:40px;right:var(--s3);bottom:var(--s3)}
+}
+/* tombol Salin tidak menutupi baris kode */
+.codebox .code{padding-top:2.25rem}
+/* kolom isian jawaban mengisi ruang yang tersedia */
+form.inline input{flex:1;min-width:0;max-width:280px}
+form.inline button{flex:none}

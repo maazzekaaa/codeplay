@@ -11,6 +11,9 @@ UI.toast = (text, type = 'info', ms = 2800) => {
   el.className = 'toast ' + type; el.setAttribute('role', 'status');
   el.innerHTML = `${icon(ic)}<span>${text}</span><i class="toast-time" style="animation-duration:${ms}ms"></i>`;
   box.appendChild(el);
+  // maksimal 2 notifikasi sekaligus: yang paling lama langsung dihapus
+  const all = $$('.toast:not(.out)', box);
+  all.slice(0, Math.max(0, all.length - 2)).forEach(old => old.remove());
   const close = () => { el.classList.add('out'); el.addEventListener('animationend', () => el.remove(), { once: true }); };
   const t = setTimeout(close, ms);
   el.onclick = () => { clearTimeout(t); close(); };
@@ -125,7 +128,7 @@ UI.initChrome = () => {
   };
   menu.onclick = () => setMenu(!nav.classList.contains('open'));
   UI.closeMenu = () => { if (nav.classList.contains('open')) setMenu(false); };
-  $('#soundBtn').onclick = () => { UI.setSound(!UI.soundOn); UI.toast(UI.soundOn ? 'Suara menyala' : 'Suara dimatikan'); };
+  $('#soundBtn').onclick = () => UI.setSound(!UI.soundOn);   // ikon tombol sudah menunjukkan status
   UI.setSound(UI.soundOn);
   const toTop = $('#toTop');
   toTop.onclick = () => window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });

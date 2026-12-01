@@ -92,3 +92,23 @@
 .chip{transition:background .15s,transform .15s}
 .chip:hover{transform:translateY(-1px)}
 .cell:not(.wall){transition:background .3s,border-color .3s,transform .15s}
+
+/* ---------- revisi tata letak ---------- */
+.loopbar .close{grid-column:1 / -1}
+.loopbar .close:disabled{opacity:.45;box-shadow:none}
+.loop-help{display:flex;gap:var(--s1);align-items:flex-start;margin:var(--s2) 0 0;font-size:.85rem;color:var(--muted);line-height:1.5}
+.loop-help .ic{flex:none;margin-top:.15em;color:var(--violet)}
+.runrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){
+  .runrow{grid-template-columns:1fr 1fr}
+  .runrow #run{grid-column:1 / -1}
+  .ctrl-row{gap:var(--s3)}
+  .speed input{width:100%}
+  .speed{flex:1;min-width:150px}
+  .panel-box{padding:var(--s3)}
+  .keys{display:none}
+}
+
+/* ukuran kotak labirin menyesuaikan lebar layar & jumlah kolom (labirin 8 kolom tetap muat di HP) */
+.grid{--cell:clamp(26px, calc((100vw - 2 * var(--gutter) - 34px - (var(--cols) - 1) * 4px) / var(--cols)), 64px)}
+@media (min-width:901px){.grid{--cell:clamp(38px, calc((55vw - 2 * var(--gutter) - 34px) / var(--cols)), 64px)}}

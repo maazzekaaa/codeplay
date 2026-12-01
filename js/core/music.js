@@ -87,8 +87,8 @@ const Music = (() => {
     b.title = playing ? 'Matikan musik latar' : 'Nyalakan musik latar';
   }
   function toggle() {
-    if (playing) { stop(); remember(false); UI.toast('Musik latar dimatikan'); }
-    else { start(); remember(true); UI.toast('Musik latar menyala'); }
+    if (playing) { stop(); remember(false); }
+    else { start(); remember(true); }
   }
   function init() {
     updateButton();

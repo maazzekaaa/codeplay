@@ -1,7 +1,7 @@
 'use strict';
 /* ============ PROGRES (disimpan di localStorage) ============ */
 const KEY = 'codeplay_progress_v1';
-const fresh = () => ({ materi: {}, game: {}, quiz: null, lkpd: {} });
+const fresh = () => ({ materi: {}, game: {}, quiz: null, lkpd: {}, latihan: {} });
 function loadP() { try { return Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return fresh(); } }
 let P = loadP();
 

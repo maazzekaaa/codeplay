@@ -60,3 +60,17 @@
 .quick .opt:hover:not(:disabled){transform:translateY(-2px)}
 .goals li{transition:transform .2s ease}
 .goals li:hover{transform:translateX(3px)}
+
+/* latihan soal (10 soal) */
+.latihan-box{margin-top:var(--s2)}
+.latihan-start{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;background:var(--cs);border:2px dashed var(--ink);border-radius:var(--r);padding:var(--s3) var(--s4)}
+.latihan-start p{margin:.2rem 0 0}
+.latihan-box .qwrap{max-width:none}
+.latihan-box .qcard{box-shadow:none}
+/* bar daftar isi di HP: satu baris rapi */
+@media (max-width:860px){
+  .toc summary{flex-wrap:nowrap;white-space:nowrap}
+  .toc summary b{flex:none}
+  .toc summary .now{flex:1;min-width:0;max-width:none}
+  .toc summary .muted{display:none}
+}

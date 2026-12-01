@@ -5,9 +5,9 @@ Router.add('materi', {
   render(id) {
     const t = topic(id) || TOPICS[0];
     const idx = TOPICS.indexOf(t), prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
-    const secs = [...t.materi.map(m => m.h), 'Sekilas dalam Python', 'Rangkuman', 'Cek cepat'];
-    const pool = QBANK[t.id] || QUIZ.filter(q => q.topic === t.id);
-    const quick = pool[Math.floor(Math.random() * pool.length)];
+    const secs = [...t.materi.map(m => m.h), 'Sekilas dalam Python', 'Rangkuman', 'Latihan soal'];
+    const soal = LATIHAN[t.id] || [];
+    const best = (P.latihan || {})[t.id];
     const n0 = t.materi.length;
 
     app.innerHTML = `
@@ -41,13 +41,15 @@ Router.add('materi', {
             <h3><span class="n">${n0 + 2}</span>Rangkuman</h3>
             <ul class="tick">${t.rangkuman.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
           </section>
-          <section class="msec quick" id="s${n0 + 2}">
-            <h3>${icon('bolt')} Cek cepat</h3>
-            <p><b>${esc(quick.q)}</b></p>${quick.code ? codeBlock(quick.code) : ''}
-            ${quick.type === 'input'
-              ? `<form id="qf"><input id="qa" inputmode="decimal" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban cek cepat"><button>Cek</button></form>`
-              : `<div class="opts">${shuffle(quick.opts.map((_, k) => k)).map(k => `<button class="opt" data-k="${k}">${esc(quick.opts[k])}</button>`).join('')}</div>`}
-            <div class="fb" id="qfb" role="status"></div>
+          <section class="msec latihan" id="s${n0 + 2}">
+            <h3><span class="n">${n0 + 3}</span>Latihan soal</h3>
+            <div id="latihanBox" class="latihan-box">
+              <div class="latihan-start">
+                <div><b>${soal.length} soal latihan ${esc(t.short)}</b>
+                <p class="muted">Soal pilihan ganda dan isian. Setiap jawaban langsung disertai pembahasan.${best != null ? ` Skor terbaikmu: <b>${best}/${soal.length}</b>.` : ''}</p></div>
+                <button id="startLatihan">${best != null ? icon('refresh') + ' Ulangi latihan' : 'Mulai latihan ' + icon('right')}</button>
+              </div>
+            </div>
           </section>
           <div class="actions">
             <button id="done" class="${P.materi[t.id] ? 'is-done' : ''}">${P.materi[t.id] ? icon('check') + ' Sudah dibaca' : icon('book') + ' Tandai selesai dibaca'}</button>
@@ -70,33 +72,26 @@ Router.add('materi', {
       Router.refresh();
     };
 
-    // cek cepat (1 soal acak)
-    const fb = $('#qfb');
-    const answer = ok => {
-      fb.className = 'fb ' + (ok ? 'good' : 'bad');
-      fb.innerHTML = (ok ? icon('ok') + ' <b>Benar!</b> ' : icon('no') + ' <b>Belum tepat.</b> ' + (quick.type === 'input' ? `Jawaban: <b>${esc(quick.a)}</b>. ` : '')) + esc(quick.why);
-      UI.sfx(ok ? 'good' : 'bad');
-    };
-    if (quick.type === 'input') {
-      $('#qf').onsubmit = e => {
-        e.preventDefault();
-        const v = $('#qa').value.trim().replace(',', '.'); if (v === '') return;
-        $('#qa').disabled = true; $('#qf button').disabled = true;
-        answer(Number(v) === Number(quick.a));
-      };
-    } else {
-      $$('.quick .opt', app).forEach(b => b.onclick = () => {
-        $$('.quick .opt', app).forEach(x => { x.disabled = true; if (+x.dataset.k === quick.a) x.classList.add('ok'); });
-        if (+b.dataset.k !== quick.a) b.classList.add('no');
-        answer(+b.dataset.k === quick.a);
+    // latihan soal (10 soal per materi, memakai mesin soal yang sama dengan kuis)
+    $('#startLatihan').onclick = () => {
+      UI.sfx('click');
+      QuizEngine.run($('#latihanBox'), shuffle(soal), {
+        onDone: (sk, n) => { P.latihan = P.latihan || {}; P.latihan[t.id] = Math.max(P.latihan[t.id] || 0, sk); save(); },
+        summary: (sk, n) => `<h2>Hasil latihan ${esc(t.short)}</h2><p class="big-score">${sk}/${n}</p>
+          <p>${sk === n ? 'Sempurna! Kamu siap lanjut ke game.' : sk >= n * .7 ? 'Bagus! Pelajari lagi pembahasan soal yang salah.' : 'Baca ulang materinya, lalu coba latihan sekali lagi.'}</p>`,
+        extra: `<a class="btn alt" href="#/game/${t.id}">${icon('gamepad')} Main ${esc(t.game)}</a>`
       });
-    }
+    };
 
     // daftar isi: klik = scroll halus (tanpa mengganti hash router)
     $$('.toc a', app).forEach(a => a.onclick = e => {
       e.preventDefault();
-      $('#s' + a.dataset.s).scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
-      if (!matchMedia('(min-width: 861px)').matches) $('#toc').open = false;
+      const toc = $('#toc'), mobile = !matchMedia('(min-width: 861px)').matches;
+      if (mobile) toc.open = false;                       // tutup dulu agar posisi tujuan tidak bergeser
+      const target = $('#s' + a.dataset.s);               // posisi dihitung SETELAH daftar ditutup
+      if (!target) return;
+      const offset = $('.top').offsetHeight + (mobile ? toc.offsetHeight + 8 : 0) + 16;
+      window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - offset, behavior: reduceMotion() ? 'auto' : 'smooth' });
     });
 
     // bar progres baca + sorot bagian aktif di daftar isi

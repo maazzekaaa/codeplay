@@ -89,7 +89,13 @@ const MazeGame = (() => {
       cellEl(goal.r, goal.c).classList.toggle('win', won);
       $('#bot').classList.toggle('win', won);
     }
-    const refreshProg = () => { $('#prog').innerHTML = progHTML(); };
+    /* jumlah blok ULANGI yang belum ditutup */
+    const openBlocks = () => prog.reduce((n, t) => n + (t.t === 'r' ? 1 : t.t === 'e' ? -1 : 0), 0);
+    const refreshProg = () => {
+      $('#prog').innerHTML = progHTML();
+      const c = $('#close');
+      if (c) { const n = openBlocks(); c.disabled = n <= 0; c.textContent = n > 0 ? `] Tutup ULANGI (${n} terbuka)` : '] Tutup ULANGI'; }
+    };
     const setMsg = (html, cls = '') => {
       const m = $('#msg'); m.className = 'msg ' + cls; m.innerHTML = html;
       m.classList.remove('pulse'); void m.offsetWidth; m.classList.add('pulse');
@@ -128,7 +134,8 @@ const MazeGame = (() => {
               <span class="muted" id="speedLbl">Normal</span>
             </label>
           </div>
-          ${isLoop ? `<div class="loopbar" aria-label="Blok perulangan">${[2, 3, 4, 5, 6, 7].map(n => `<button data-r="${n}">ULANGI ${n}× [</button>`).join('')}<button class="close" id="close">] Tutup</button></div>` : ''}
+          ${isLoop ? `<div class="loopbar" aria-label="Blok perulangan">${[2, 3, 4, 5, 6, 7].map(n => `<button data-r="${n}">ULANGI ${n}× [</button>`).join('')}<button class="close" id="close" title="Menutup blok ULANGI yang sedang terbuka">] Tutup ULANGI</button></div>
+          <p class="loop-help">${icon('info')}<span>Cara pakai: tekan <b>ULANGI n× [</b>, tambahkan langkah yang mau diulang, lalu tekan <b>] Tutup ULANGI</b>. Langkah setelah tanda ] tidak ikut diulang.</span></p>` : ''}
           </div>
           <div><span class="panel-label">Program kamu</span>
           <div class="prog ${isLoop ? 'loopy' : ''}" id="prog" aria-live="polite">${progHTML()}</div></div>
@@ -153,6 +160,7 @@ const MazeGame = (() => {
       sp.value = ms.indexOf(speed); $('#speedLbl').textContent = names[sp.value];
       sp.oninput = () => { speed = ms[sp.value]; $('#speedLbl').textContent = names[sp.value]; };
       requestAnimationFrame(() => placeBot(true));
+      refreshProg();
     }
 
     /* ---------- menyusun program ---------- */

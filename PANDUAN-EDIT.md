@@ -7,6 +7,9 @@ Buka `index.html` langsung di browser (tidak perlu server). Setelah mengedit fil
 | Yang ingin diubah | File |
 |---|---|
 | Teks materi, soal game, soal kuis, level labirin, isi modul ajar | `js/data.js` |
+| Latihan 10 soal per materi (di halaman Materi) | `js/data.js` → `LATIHAN` |
+| Soal game Variable & Decision Challenge | `js/data.js` → `QBANK` |
+| Soal kuis evaluasi | `js/data.js` → `QUIZ` |
 | Durasi (menit per JP, JP per pertemuan) | `js/data.js` → `PROGRAM` |
 | Capaian Pembelajaran (CP) Fase D | `js/data.js` → `CP` |
 | Tujuan pembelajaran (TP) + indikator per topik | `js/data.js` → `tp:` di tiap topik |
@@ -96,3 +99,9 @@ apa pun (aturan browser), dan bisa dimatikan lewat tombol not balok di header.
 
 **Browser masih menampilkan versi lama?** Naikkan angka `?v=…` pada semua tautan
 `css/…` dan `js/…` di `index.html` (misalnya `?v=20261202` → `?v=20261203`).
+
+**Menambah atau mengubah soal** — ada tiga bank soal terpisah di `js/data.js` supaya soal tidak berulang:
+`LATIHAN` (halaman Materi), `QBANK` (game Variabel & Percabangan), dan `QUIZ` (Kuis evaluasi).
+Format pilihan ganda: `{ q: 'Pertanyaan', code: 'kode (opsional)', opts: ['A', 'B', 'C', 'D'], a: 0, why: 'Pembahasan' }`
+(`a` = nomor jawaban benar, mulai dari 0; urutan pilihan diacak otomatis).
+Format isian angka: `{ type: 'input', q: '...', code: '...', a: '8', why: '...' }`.

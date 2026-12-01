@@ -76,7 +76,7 @@ const TOPICS = [
       { judul: 'Pseudocode dan flowchart', tp: ['1.3', '1.4'],
         pendahuluan: ['Mengulas Logic Maze pertemuan lalu.', 'Pertanyaan pemantik: bagaimana menjelaskan rute ke kelas kepada teman baru?'],
         inti: ['Siswa membaca materi pseudocode dan simbol flowchart.', 'Guru mencontohkan flowchart "membuat teh".', 'Siswa memainkan Logic Maze level 3 (mencari rute terpendek).', 'Siswa mengerjakan LKPD nomor 1–3.'],
-        penutup: ['Umpan balik pada flowchart siswa.', 'Kuis singkat (Cek cepat) dan refleksi.'] }
+        penutup: ['Umpan balik pada flowchart siswa.', 'Latihan soal di halaman materi dan refleksi.'] }
     ],
     kompetensiAwal: 'Siswa kelas IX telah mengenal berpikir komputasional di kelas VII–VIII dan terbiasa mengikuti prosedur bertahap (resep, rute, petunjuk penggunaan alat).',
     bermakna: 'Setiap masalah dapat dipecahkan dengan langkah yang runtut dan jelas, sehingga bisa diikuti siapa pun, termasuk komputer.',
@@ -93,6 +93,8 @@ const TOPICS = [
       { h: 'Pseudocode', p: 'Pseudocode adalah algoritma yang ditulis dengan bahasa sehari-hari namun terstruktur seperti program. Pseudocode tidak bisa dijalankan komputer, tetapi mudah diubah menjadi bahasa pemrograman.', code: 'MULAI\n  BACA jarak\n  JIKA jarak < 1 km MAKA jalan kaki\n  LAINNYA naik sepeda\nSELESAI' },
       { h: 'Flowchart dan simbolnya', p: 'Flowchart menggambarkan algoritma dengan simbol yang dihubungkan anak panah (garis alir).', list: ['Oval (terminator): MULAI dan SELESAI.', 'Persegi panjang (proses): langkah yang dikerjakan, misalnya "tuang air".', 'Jajaran genjang (input/output): menerima atau menampilkan data.', 'Belah ketupat (keputusan): pertanyaan ya/tidak.', 'Anak panah: menunjukkan arah urutan langkah.'] },
       { h: 'Contoh flowchart sederhana', p: 'Flowchart menghitung luas persegi panjang dibaca dari atas ke bawah mengikuti panah.', code: '  ( MULAI )\n      ↓\n /input panjang, lebar/\n      ↓\n [ luas = panjang × lebar ]\n      ↓\n   /tampilkan luas/\n      ↓\n  ( SELESAI )' },
+      { h: 'Contoh soal dan pembahasan', p: 'Soal: susun algoritma mengirim pesan kepada wali kelas melalui aplikasi chat. Pembahasan: pecah kegiatan menjadi langkah kecil, lalu urutkan dari awal sampai akhir. Pastikan setiap langkah jelas dan ada langkah terakhirnya.', code: '1. Mulai\n2. Buka aplikasi chat\n3. Cari nama wali kelas\n4. Ketik pesan\n5. Periksa kembali pesan\n6. Tekan tombol kirim\n7. Selesai', tip: 'Langkah 5 (memeriksa) sering terlupa, padahal penting agar hasilnya benar.' },
+      { h: 'Dari algoritma menjadi program', p: 'Algoritma adalah rencana, sedangkan program adalah algoritma yang ditulis dalam bahasa yang dimengerti komputer. Programmer biasanya bekerja dengan tahapan berikut.', list: ['Memahami masalah: apa masukan (input) dan hasil (output) yang diinginkan.', 'Menyusun algoritma dalam bentuk pseudocode atau flowchart.', 'Menulis program dengan bahasa pemrograman, misalnya Python.', 'Menguji program dan memperbaiki kesalahan (debugging).'] },
       { h: 'Kesalahan yang sering terjadi', p: 'Perhatikan hal-hal berikut saat menyusun algoritma.', list: ['Urutan langkah tertukar.', 'Ada langkah yang terlewat (mis. lupa "ambil gelas").', 'Langkah ambigu, seperti "masak sebentar" (berapa lama?).', 'Tidak ada langkah selesai.'], tip: 'Uji algoritmamu dengan meminta teman menjalankannya persis seperti yang tertulis. Jika teman bingung, langkahmu belum jelas.' }
     ],
     python: '# Algoritma membuat teh\nprint("Ambil gelas")\nprint("Masukkan teh celup")\nprint("Tuang air panas")\nprint("Tunggu 3 menit")\nprint("Angkat teh celup")',
@@ -126,7 +128,7 @@ const TOPICS = [
       { kode: '2.1', cp: 'AP', tp: 'Menjelaskan konsep variabel dan memberi nama variabel yang bermakna sesuai aturan.', indikator: 'Membuat 3 variabel dengan nama yang benar dan menjelaskan isinya.' },
       { kode: '2.2', cp: 'AP', tp: 'Membedakan tipe data bilangan bulat, desimal, teks, dan boolean.', indikator: 'Mengelompokkan 8 contoh nilai ke tipe data yang tepat.' },
       { kode: '2.3', cp: 'AP', tp: 'Menelusuri perubahan nilai variabel setelah beberapa langkah penugasan.', indikator: 'Mengisi tabel penelusuran dan menentukan nilai akhir variabel dengan benar.' },
-      { kode: '2.4', cp: 'BK', tp: 'Menghitung ekspresi menggunakan operator aritmetika sesuai urutan operasi.', indikator: 'Menjawab benar minimal 4 dari 6 soal Variable Challenge.' }
+      { kode: '2.4', cp: 'BK', tp: 'Menghitung ekspresi menggunakan operator aritmetika sesuai urutan operasi.', indikator: 'Menjawab benar minimal 7 dari 10 soal Variable Challenge.' }
     ],
     pertemuan: [
       { judul: 'Variabel dan tipe data', tp: ['2.1', '2.2'],
@@ -136,7 +138,7 @@ const TOPICS = [
       { judul: 'Penugasan, penelusuran, dan operator', tp: ['2.3', '2.4'],
         pendahuluan: ['Mengulas tipe data.', 'Pertanyaan pemantik: mengapa 2 + 3 × 4 tidak sama dengan 20?'],
         inti: ['Siswa membaca materi penugasan, tabel penelusuran, dan operator.', 'Guru mencontohkan penelusuran nilai dengan tabel.', 'Siswa memainkan Variable Challenge.', 'Siswa mengerjakan LKPD nomor 3–4.'],
-        penutup: ['Umpan balik pada kesalahan urutan operasi.', 'Cek cepat dan refleksi.'] }
+        penutup: ['Umpan balik pada kesalahan urutan operasi.', 'Latihan soal di halaman materi dan refleksi.'] }
     ],
     kompetensiAwal: 'Siswa menguasai operasi hitung, urutan operasi, dan bentuk aljabar sederhana dari pelajaran Matematika, serta mampu menyusun algoritma sederhana.',
     bermakna: 'Komputer menyimpan dan mengubah data lewat variabel; hasil akhir bergantung pada aturan operasi yang dipakai.',
@@ -153,6 +155,8 @@ const TOPICS = [
       { h: 'Operator aritmetika', p: 'Operator dipakai untuk menghitung nilai.', list: ['+ tambah, − kurang, * kali, / bagi (hasil desimal).', '// bagi bulat: 17 // 5 = 3.', '% sisa bagi (modulo): 17 % 5 = 2.'], code: '17 // 5   # 3  (berapa kali 5 masuk ke 17)\n17 % 5    # 2  (sisanya)' },
       { h: 'Urutan operasi', p: 'Kurung dikerjakan paling dulu, lalu kali/bagi/sisa bagi, terakhir tambah/kurang. Jika setingkat, kerjakan dari kiri ke kanan.', code: '2 + 3 * 4      # 14\n(2 + 3) * 4    # 20\n10 - 4 - 3     # 3 (kiri ke kanan)' },
       { h: 'Operasi pada teks', p: 'Teks bisa digabungkan dengan tanda +. Angka yang ditulis dalam kutip dianggap teks, bukan bilangan.', code: 'nama = "Dina"\nsapa = "Halo, " + nama   # "Halo, Dina"\n"5" + "3"                # "53", bukan 8' },
+      { h: 'Variabel dalam aplikasi sehari-hari', p: 'Hampir semua aplikasi memakai variabel. Game menyimpan skor dan nyawa, aplikasi belanja menyimpan jumlah barang dan total harga, dan aplikasi cuaca menyimpan suhu terkini. Setiap kali terjadi perubahan, nilai variabelnya diperbarui.', code: 'skor = 0\nnyawa = 3\nskor = skor + 10    # mendapat koin\nnyawa = nyawa - 1   # terkena musuh' },
+      { h: 'Contoh soal dan pembahasan', p: 'Soal: harga satu buku Rp4.000. Dina membeli 3 buku dan membayar Rp20.000. Berapa kembaliannya? Pembahasan: simpan setiap data dalam variabel, lalu hitung langkah demi langkah.', code: 'harga = 4000\njumlah = 3\nbayar = 20000\ntotal = harga * jumlah    # 12000\nkembali = bayar - total   # 8000', tip: 'Data yang disimpan dalam variabel bernama jelas membuat perhitungan mudah diperiksa dan diubah.' },
       { h: 'Kesalahan yang sering terjadi', p: 'Waspadai hal berikut saat bekerja dengan variabel.', list: ['Menganggap "=" sebagai "sama dengan".', 'Lupa bahwa nilai lama tertimpa nilai baru.', 'Mengabaikan urutan operasi.', 'Mencampur teks dan angka ("5" + 3).'] }
     ],
     python: 'a = 5\nb = 3\nhasil = a + b * 2\nprint(hasil)        # 11\nprint(17 % 5)       # 2',
@@ -184,7 +188,7 @@ const TOPICS = [
     tujuan: 'Peserta didik mampu menentukan nilai suatu kondisi, menentukan hasil percabangan, menggunakan operator logika, dan menyusun percabangan bertingkat untuk situasi sederhana.',
     tp: [
       { kode: '3.1', cp: 'AP', tp: 'Menentukan nilai benar atau salah dari suatu kondisi menggunakan operator pembanding.', indikator: 'Menentukan dengan benar nilai 6 kondisi pembanding.' },
-      { kode: '3.2', cp: 'AP', tp: 'Menentukan hasil program percabangan JIKA–MAKA–LAINNYA.', indikator: 'Menjawab benar minimal 4 dari 6 soal Decision Challenge.' },
+      { kode: '3.2', cp: 'AP', tp: 'Menentukan hasil program percabangan JIKA–MAKA–LAINNYA.', indikator: 'Menjawab benar minimal 7 dari 10 soal Decision Challenge.' },
       { kode: '3.3', cp: 'AP', tp: 'Menggunakan operator logika DAN, ATAU, dan TIDAK dalam kondisi.', indikator: 'Melengkapi tabel kebenaran DAN dan ATAU dengan benar.' },
       { kode: '3.4', cp: 'BK', tp: 'Menyusun percabangan bertingkat dan diagram keputusan untuk masalah sehari-hari.', indikator: 'Membuat aturan konversi nilai angka ke huruf (A/B/C) yang tepat.' }
     ],
@@ -196,7 +200,7 @@ const TOPICS = [
       { judul: 'Operator logika dan percabangan bertingkat', tp: ['3.3', '3.4'],
         pendahuluan: ['Mengulas percabangan sederhana.', 'Pertanyaan pemantik: syarat apa saja agar boleh naik wahana?'],
         inti: ['Siswa membaca materi DAN, ATAU, TIDAK, dan percabangan bertingkat.', 'Kelompok melengkapi tabel kebenaran.', 'Siswa menyusun aturan konversi nilai ke huruf dan diagram keputusan.', 'Siswa mengerjakan LKPD nomor 2–4.'],
-        penutup: ['Umpan balik pada penggunaan DAN/ATAU dan batas kondisi.', 'Cek cepat dan refleksi.'] }
+        penutup: ['Umpan balik pada penggunaan DAN/ATAU dan batas kondisi.', 'Latihan soal di halaman materi dan refleksi.'] }
     ],
     kompetensiAwal: 'Siswa memahami variabel, operator, dan pertidaksamaan (lebih besar, lebih kecil) yang telah dipelajari di Matematika.',
     bermakna: 'Program dapat memilih tindakan berbeda tergantung kondisi, sama seperti manusia mengambil keputusan.',
@@ -212,6 +216,8 @@ const TOPICS = [
       { h: 'Operator logika DAN, ATAU, TIDAK', p: 'Beberapa kondisi dapat digabung dengan operator logika.', list: ['DAN: hasil benar hanya jika kedua kondisi benar.', 'ATAU: hasil benar jika minimal satu kondisi benar.', 'TIDAK: membalik nilai (benar menjadi salah, salah menjadi benar).'], code: 'A      B      | A DAN B | A ATAU B\n-------+-------+---------+---------\nbenar  benar  |  benar  |  benar\nbenar  salah  |  salah  |  benar\nsalah  benar  |  salah  |  benar\nsalah  salah  |  salah  |  salah' },
       { h: 'Percabangan bertingkat', p: 'Jika ada lebih dari dua pilihan, gunakan LAINNYA JIKA. Kondisi diperiksa dari atas; begitu satu kondisi benar, sisanya dilewati.', code: 'JIKA skor >= 90 MAKA nilai = "A"\nLAINNYA JIKA skor >= 80 MAKA nilai = "B"\nLAINNYA JIKA skor >= 70 MAKA nilai = "C"\nLAINNYA nilai = "D"' },
       { h: 'Percabangan dalam flowchart', p: 'Percabangan digambar dengan belah ketupat berisi pertanyaan. Dari belah ketupat keluar dua panah: "Ya" dan "Tidak".', code: '      < suhu > 30 ? >\n       /          \\\n     Ya           Tidak\n      ↓             ↓\n[nyalakan kipas] [matikan kipas]' },
+      { h: 'Contoh soal dan pembahasan', p: 'Soal: toko memberi diskon jika total belanja minimal Rp100.000. Tentukan hasilnya untuk total belanja Rp85.000. Pembahasan: periksa kondisinya terlebih dahulu. 85000 >= 100000 bernilai salah, sehingga jalur LAINNYA yang dijalankan.', code: 'total = 85000\nJIKA total >= 100000 MAKA\n    tampilkan "Dapat diskon"\nLAINNYA\n    tampilkan "Belum dapat diskon"\n# hasil: Belum dapat diskon' },
+      { h: 'Percabangan di sekitar kita', p: 'Percabangan dipakai setiap kali program harus memilih tindakan.', list: ['Aplikasi login: jika kata sandi benar, masuk; jika salah, tampilkan peringatan.', 'Lampu otomatis: jika ruangan gelap, lampu menyala.', 'Game: jika nyawa habis, permainan selesai.', 'Mesin minuman: jika uang cukup, minuman keluar; jika kurang, uang dikembalikan.'] },
       { h: 'Kesalahan yang sering terjadi', p: 'Periksa kembali kondisimu jika hasilnya tidak sesuai.', list: ['Memakai > padahal yang dimaksud >= (nilai 75 jadi tidak lulus).', 'Tertukar DAN dengan ATAU.', 'Urutan kondisi bertingkat salah (memeriksa >= 70 sebelum >= 90).', 'Memakai "=" saat membandingkan.'] }
     ],
     python: 'nilai = 80\nif nilai >= 90:\n    print("A")\nelif nilai >= 75:\n    print("Lulus")\nelse:\n    print("Remedial")',
@@ -255,7 +261,7 @@ const TOPICS = [
       { judul: 'Perulangan bersarang dan bersyarat', tp: ['4.2', '4.4'],
         pendahuluan: ['Mengulas ULANGI n KALI.', 'Pertanyaan pemantik: kapan kamu berhenti mengisi gelas dengan air?'],
         inti: ['Siswa membaca materi perulangan bersarang, bersyarat, dan penghitung.', 'Guru mencontohkan perulangan tanpa akhir dan cara menghentikannya.', 'Siswa memainkan Loop Challenge level 3.', 'Siswa mengerjakan LKPD nomor 3–4.'],
-        penutup: ['Umpan balik pada pola yang terlewat.', 'Cek cepat dan refleksi.'] }
+        penutup: ['Umpan balik pada pola yang terlewat.', 'Latihan soal di halaman materi dan refleksi.'] }
     ],
     kompetensiAwal: 'Siswa memahami algoritma, variabel, dan percabangan, serta mampu mengenali pola bilangan dan barisan dari pelajaran Matematika.',
     bermakna: 'Pola yang berulang dapat ditulis sekali lalu diulang, sehingga program lebih singkat dan rapi.',
@@ -272,6 +278,8 @@ const TOPICS = [
       { h: 'Perulangan bersarang', p: 'Perulangan dapat berada di dalam perulangan lain. Perulangan dalam diselesaikan dulu setiap kali perulangan luar berjalan satu kali.', code: 'ULANGI 3 KALI          # 3 baris\n    ULANGI 4 KALI      # 4 bintang per baris\n        gambar ★\n    pindah baris\n# total 3 × 4 = 12 bintang' },
       { h: 'Perulangan bersyarat (ULANGI SELAMA)', p: 'Dipakai jika jumlah pengulangan belum diketahui. Perulangan terus berjalan selama kondisi masih benar, dan berhenti ketika kondisi menjadi salah.', code: 'SELAMA gelas belum penuh\n    tuang air sedikit' },
       { h: 'Variabel penghitung', p: 'Perulangan sering memakai variabel untuk menghitung atau menjumlahkan.', code: 'total = 0\nangka = 1\nSELAMA angka <= 5\n    total = total + angka\n    angka = angka + 1\n# total = 1+2+3+4+5 = 15' },
+      { h: 'Contoh soal dan pembahasan', p: 'Soal: tampilkan angka 1 sampai 5. Pembahasan: tanpa perulangan dibutuhkan 5 perintah tampilkan. Dengan perulangan bersyarat dan variabel penghitung, cukup satu blok yang berhenti saat angka melewati 5.', code: 'angka = 1\nSELAMA angka <= 5\n    tampilkan angka\n    angka = angka + 1\n# hasil: 1 2 3 4 5' },
+      { h: 'Perulangan di sekitar kita', p: 'Perulangan ada di banyak teknologi yang kita pakai.', list: ['Pemutar musik mengulang daftar lagu (repeat).', 'Mesin cuci memutar tabung berkali-kali selama waktu tertentu.', 'Game menggambar ulang layar puluhan kali setiap detik.', 'Alarm berbunyi berulang sampai dimatikan (perulangan bersyarat).'] },
       { h: 'Kesalahan yang sering terjadi', p: 'Perhatikan hal berikut saat membuat perulangan.', list: ['Perulangan tanpa akhir: kondisi tidak pernah menjadi salah (lupa menambah penghitung).', 'Isi perulangan kurang atau lebih satu instruksi.', 'Jumlah pengulangan meleset satu (mis. ULANGI 4 padahal butuh 5).', 'Pola tidak dicari dulu, sehingga program tetap panjang.'], tip: 'Coba jalankan perulangan di kepala untuk 1–2 putaran pertama sebelum menekan Jalankan.' }
     ],
     python: '# perulangan jumlah tetap\nfor i in range(4):\n    print("Maju")\n    print("Belok kanan")\n\n# perulangan bersyarat\nangka = 1\nwhile angka <= 3:\n    print(angka)\n    angka = angka + 1',
@@ -330,7 +338,8 @@ const MAZES = {
   ]
 };
 
-/* ============ BANK SOAL GAME ============ */
+/* ============ BANK SOAL GAME (Variable & Decision Challenge) ============
+   Soal di sini KHUSUS untuk game, berbeda dari LATIHAN (materi) dan QUIZ (evaluasi). */
 const QBANK = {
   var: [
     { type: 'input', q: 'Berapa nilai hasil?', code: 'a = 5\nb = 3\nhasil = a + b', a: '8', why: '5 + 3 = 8.' },
@@ -338,26 +347,90 @@ const QBANK = {
     { q: 'Apa tipe data dari variabel nama?', code: 'nama = "Dina"', opts: ['Teks', 'Angka', 'Benar/Salah', 'Tidak ada tipe'], a: 0, why: 'Nilai yang diapit tanda kutip adalah teks.' },
     { type: 'input', q: 'Berapa nilai hasil?', code: 'n = 7\nn = n + 3\nhasil = n * 2', a: '20', why: 'n menjadi 10, lalu hasil = 10 × 2 = 20.' },
     { type: 'input', q: 'Berapa nilai hasil?', code: 'hasil = 2 + 3 * 4', a: '14', why: 'Perkalian dikerjakan lebih dulu: 3 × 4 = 12, lalu 2 + 12 = 14.' },
-    { type: 'input', q: 'Berapa nilai sisa?', code: 'a = 17\nb = 5\nsisa = a % b', a: '2', why: 'Tanda % memberi sisa bagi. 17 = 3 × 5 + 2, jadi sisanya 2.' }
+    { type: 'input', q: 'Berapa nilai sisa?', code: 'a = 17\nb = 5\nsisa = a % b', a: '2', why: 'Tanda % memberi sisa bagi. 17 = 3 × 5 + 2, jadi sisanya 2.' },
+    { type: 'input', q: 'Berapa nilai a di akhir program?', code: 'a = 4\nb = a * 3\na = b - a', a: '8', why: 'b = 4 × 3 = 12, lalu a = 12 − 4 = 8.' },
+    { type: 'input', q: 'Berapa nilai x?', code: 'x = 9\ny = 2\nx = x // y', a: '4', why: '// adalah bagi bulat: 9 dibagi 2 = 4 sisa 1, jadi hasilnya 4.' },
+    { type: 'input', q: 'Berapa nilai p?', code: 'p = 3\np = p * p\np = p + 1', a: '10', why: 'p menjadi 3 × 3 = 9, lalu 9 + 1 = 10.' },
+    { q: 'Apa nilai c?', code: 'a = "7"\nb = "3"\nc = a + b', opts: ['"73"', '10', '"10"', 'Error'], a: 0, why: '"7" dan "3" adalah teks, sehingga + menggabungkan teks menjadi "73".' }
   ],
   if: [
     { q: 'Apa yang ditampilkan?', code: 'nilai = 68\nJIKA nilai >= 75 MAKA\n    tampilkan "Lulus"\nLAINNYA\n    tampilkan "Remedial"', opts: ['Remedial', 'Lulus', 'Tidak ada', 'Keduanya'], a: 0, why: '68 tidak >= 75, kondisi salah, jadi jalur LAINNYA dijalankan.' },
     { q: 'Apa yang terjadi?', code: 'suhu = 34\nJIKA suhu > 30 MAKA\n    nyalakan kipas\nLAINNYA\n    matikan kipas', opts: ['Kipas dimatikan', 'Kipas dinyalakan', 'Tidak terjadi apa-apa', 'Kipas rusak'], a: 1, why: '34 > 30 benar, sehingga kipas dinyalakan.' },
     { q: 'Apa yang ditampilkan?', code: 'skor = 85\nJIKA skor >= 90 MAKA tampilkan "A"\nLAINNYA JIKA skor >= 80 MAKA tampilkan "B"\nLAINNYA tampilkan "C"', opts: ['A', 'B', 'C', 'A dan B'], a: 1, why: '85 tidak >= 90, tetapi >= 80, sehingga yang tampil "B".' },
-    { q: 'Apa yang ditampilkan?', code: 'umur = 15\ntinggi = 135\nJIKA umur >= 12 DAN tinggi >= 140 MAKA\n    tampilkan "Boleh naik"\nLAINNYA\n    tampilkan "Belum boleh"', opts: ['Boleh naik', 'Belum boleh', 'Error', 'Tidak ada'], a: 1, why: 'DAN menuntut kedua kondisi benar. Umur terpenuhi, tetapi tinggi 135 < 140.' },
+    { q: 'Apa yang ditampilkan?', code: 'umur = 15\ntinggi = 135\nJIKA umur >= 12 DAN tinggi >= 140 MAKA\n    tampilkan "Boleh naik"\nLAINNYA\n    tampilkan "Belum boleh"', opts: ['Boleh naik', 'Belum boleh', 'Error', 'Tidak ada'], a: 1, why: 'DAN menuntut kedua kondisi benar. Umur terpenuhi, tetapi tinggi 135 belum >= 140.' },
     { q: 'Apa yang ditampilkan?', code: 'hari = "Minggu"\nJIKA hari == "Sabtu" ATAU hari == "Minggu" MAKA\n    tampilkan "Libur"\nLAINNYA\n    tampilkan "Sekolah"', opts: ['Sekolah', 'Libur', 'Sabtu', 'Error'], a: 1, why: 'ATAU cukup satu kondisi benar. hari == "Minggu" benar.' },
-    { q: 'Robot harus berhenti bila ada tembok di depannya. Aturan mana yang tepat?', opts: ['JIKA ada_tembok_di_depan MAKA berhenti', 'JIKA tidak_ada_tembok MAKA berhenti', 'LAINNYA berhenti', 'JIKA berhenti MAKA ada_tembok'], a: 0, why: 'Kondisi harus menggambarkan penyebabnya (ada tembok), dan tindakannya adalah berhenti.' }
+    { q: 'Robot harus berhenti bila ada tembok di depannya. Aturan mana yang tepat?', opts: ['JIKA ada_tembok_di_depan MAKA berhenti', 'JIKA tidak_ada_tembok MAKA berhenti', 'LAINNYA berhenti', 'JIKA berhenti MAKA ada_tembok'], a: 0, why: 'Kondisi harus menggambarkan penyebabnya (ada tembok), dan tindakannya adalah berhenti.' },
+    { q: 'Apa yang ditampilkan?', code: 'jam = 13\nJIKA jam < 12 MAKA tampilkan "Selamat pagi"\nLAINNYA JIKA jam < 18 MAKA tampilkan "Selamat siang"\nLAINNYA tampilkan "Selamat malam"', opts: ['Selamat siang', 'Selamat pagi', 'Selamat malam', 'Tidak ada'], a: 0, why: '13 < 12 salah, lalu 13 < 18 benar, sehingga "Selamat siang".' },
+    { q: 'Apa yang ditampilkan?', code: 'saldo = 50000\nharga = 65000\nJIKA saldo >= harga MAKA tampilkan "Beli"\nLAINNYA tampilkan "Uang kurang"', opts: ['Uang kurang', 'Beli', 'Error', 'Tidak ada'], a: 0, why: '50000 >= 65000 salah, jadi jalur LAINNYA dijalankan.' },
+    { q: 'Apa yang ditampilkan?', code: 'hujan = Benar\npunya_payung = Salah\nJIKA hujan DAN TIDAK punya_payung MAKA\n    tampilkan "Tunggu reda"\nLAINNYA\n    tampilkan "Berangkat"', opts: ['Tunggu reda', 'Berangkat', 'Error', 'Keduanya'], a: 0, why: 'hujan benar, TIDAK punya_payung = TIDAK salah = benar. Benar DAN benar → "Tunggu reda".' },
+    { q: 'Apa yang ditampilkan?', code: 'n = 15\nJIKA n % 3 == 0 DAN n % 5 == 0 MAKA\n    tampilkan "FizzBuzz"\nLAINNYA\n    tampilkan n', opts: ['FizzBuzz', '15', '3', '5'], a: 0, why: '15 habis dibagi 3 dan habis dibagi 5, sehingga kedua kondisi benar.' }
   ]
 };
 
-/* ============ KUIS EVALUASI ============ */
+/* ============ LATIHAN SOAL PER MATERI (10 soal, dikerjakan di halaman Materi) ============ */
+const LATIHAN = {
+  algo: [
+    { q: 'Algoritma adalah...', opts: ['Urutan langkah yang jelas dan runtut untuk menyelesaikan masalah', 'Bahasa pemrograman untuk komputer', 'Perangkat keras komputer', 'Kumpulan gambar dan simbol'], a: 0, why: 'Algoritma adalah rencana langkah-langkah, bukan bahasa atau alat.' },
+    { q: 'Manakah yang BUKAN ciri algoritma yang baik?', opts: ['Langkahnya tidak pernah berakhir', 'Langkahnya jelas', 'Langkahnya runtut', 'Menghasilkan tujuan yang diinginkan'], a: 0, why: 'Algoritma harus berhingga, artinya punya langkah terakhir.' },
+    { q: 'Memecah masalah besar menjadi bagian-bagian kecil disebut...', opts: ['Dekomposisi', 'Abstraksi', 'Perulangan', 'Variabel'], a: 0, why: 'Dekomposisi = memecah masalah menjadi bagian kecil yang lebih mudah diselesaikan.' },
+    { q: 'Pada algoritma membuat teh, langkah yang tepat setelah "Masukkan teh celup" adalah...', opts: ['Tuang air panas', 'Angkat teh celup', 'Ambil gelas', 'Selesai'], a: 0, why: 'Setelah teh celup masuk gelas, air panas dituang agar teh larut.' },
+    { q: 'Simbol oval pada flowchart digunakan untuk...', opts: ['Mulai dan selesai', 'Proses', 'Keputusan', 'Input dan output'], a: 0, why: 'Oval (terminator) menandai awal dan akhir algoritma.' },
+    { q: 'Simbol jajaran genjang pada flowchart digunakan untuk...', opts: ['Input dan output', 'Mulai dan selesai', 'Keputusan', 'Proses'], a: 0, why: 'Jajaran genjang dipakai saat menerima atau menampilkan data.' },
+    { q: 'Simbol persegi panjang pada flowchart digunakan untuk...', opts: ['Proses atau langkah yang dikerjakan', 'Keputusan', 'Mulai', 'Arah alur'], a: 0, why: 'Persegi panjang berisi proses, misalnya "hitung luas".' },
+    { q: 'Robot ingin bergerak 3 petak ke kanan tanpa halangan. Instruksi yang tepat adalah...', opts: ['→ → →', '→ →', '↓ ↓ ↓', '← ← ←'], a: 0, why: 'Setiap → menggerakkan robot satu petak ke kanan, jadi perlu tiga kali.' },
+    { q: 'Pseudocode adalah...', opts: ['Algoritma yang ditulis dengan bahasa sehari-hari secara terstruktur', 'Program yang langsung dijalankan komputer', 'Gambar alur dengan simbol', 'Bahasa mesin berupa angka 0 dan 1'], a: 0, why: 'Pseudocode mirip program tetapi memakai bahasa sehari-hari dan tidak dijalankan komputer.' },
+    { q: 'Langkah "masak mi sebentar" kurang baik dalam algoritma karena...', opts: ['Tidak jelas (ambigu): berapa lama "sebentar"?', 'Terlalu pendek', 'Tidak berurutan', 'Tidak ada hasilnya'], a: 0, why: 'Langkah algoritma harus jelas, misalnya "masak mi selama 3 menit".' }
+  ],
+  var: [
+    { type: 'input', q: 'Berapa nilai x?', code: 'x = 3\nx = x + 4', a: '7', why: 'Nilai lama x (3) ditambah 4 menjadi 7.' },
+    { q: 'Nama variabel yang benar adalah...', opts: ['nilai_akhir', 'nilai akhir', '1nilai', 'if'], a: 0, why: 'Nama variabel tidak boleh berspasi, tidak diawali angka, dan bukan kata khusus seperti if.' },
+    { q: 'Tipe data dari nilai 3.75 adalah...', opts: ['Bilangan desimal (float)', 'Bilangan bulat (integer)', 'Teks (string)', 'Boolean'], a: 0, why: 'Bilangan yang memiliki koma/titik desimal termasuk float.' },
+    { q: 'Nilai True dan False termasuk tipe data...', opts: ['Boolean', 'Teks', 'Bilangan desimal', 'Bilangan bulat'], a: 0, why: 'Boolean hanya punya dua nilai: benar (True) atau salah (False).' },
+    { type: 'input', q: 'Berapa hasilnya?', code: '(4 + 6) * 2', a: '20', why: 'Kurung dikerjakan dulu: 4 + 6 = 10, lalu 10 × 2 = 20.' },
+    { type: 'input', q: 'Berapa hasilnya?', code: '20 // 6', a: '3', why: '// adalah bagi bulat: 6 masuk ke 20 sebanyak 3 kali.' },
+    { type: 'input', q: 'Berapa hasilnya?', code: '20 % 6', a: '2', why: '20 = 3 × 6 + 2, jadi sisanya 2.' },
+    { q: 'Apa isi variabel sapa?', code: 'nama = "Rina"\nsapa = "Hai " + nama', opts: ['"Hai Rina"', '"Hai nama"', '"HaiRina"', 'Error'], a: 0, why: 'Tanda + menggabungkan teks "Hai " dengan isi variabel nama, yaitu "Rina".' },
+    { type: 'input', q: 'Berapa nilai b di akhir program?', code: 'a = 5\nb = a\na = 9', a: '5', why: 'b menyimpan nilai a saat itu (5). Mengubah a setelahnya tidak mengubah b.' },
+    { q: 'Arti dari a = a + 1 adalah...', opts: ['Nilai a ditambah 1 lalu disimpan kembali ke a', 'a sama dengan a + 1 (persamaan matematika)', 'Program pasti error', 'Nilai a dikurangi 1'], a: 0, why: 'Sisi kanan dihitung dulu, lalu hasilnya disimpan ke variabel di sisi kiri.' }
+  ],
+  if: [
+    { q: 'Kondisi 10 > 7 bernilai...', opts: ['Benar', 'Salah'], a: 0, why: '10 memang lebih besar dari 7.' },
+    { q: 'Kondisi 5 >= 5 bernilai...', opts: ['Benar', 'Salah'], a: 0, why: '>= berarti lebih besar ATAU sama dengan. 5 sama dengan 5.' },
+    { q: 'Kondisi 8 != 8 bernilai...', opts: ['Salah', 'Benar'], a: 0, why: '!= berarti tidak sama dengan. 8 sama dengan 8, jadi kondisinya salah.' },
+    { q: 'Apa yang ditampilkan?', code: 'x = 12\nJIKA x % 2 == 0 MAKA tampilkan "Genap"\nLAINNYA tampilkan "Ganjil"', opts: ['Genap', 'Ganjil', '12', 'Error'], a: 0, why: '12 % 2 = 0, sehingga kondisinya benar dan tampil "Genap".' },
+    { q: '"Benar ATAU Salah" bernilai...', opts: ['Benar', 'Salah'], a: 0, why: 'ATAU cukup satu bagian yang benar.' },
+    { q: 'TIDAK (3 < 5) bernilai...', opts: ['Salah', 'Benar'], a: 0, why: '3 < 5 benar, lalu TIDAK membaliknya menjadi salah.' },
+    { q: 'Apa yang ditampilkan?', code: 'nilai = 75\nJIKA nilai > 75 MAKA tampilkan "Lulus"\nLAINNYA tampilkan "Remedial"', opts: ['Remedial', 'Lulus'], a: 0, why: '75 > 75 salah. Agar nilai 75 lulus, kondisinya harus nilai >= 75.' },
+    { q: 'Kondisi yang tepat untuk "nilai minimal 75" adalah...', opts: ['nilai >= 75', 'nilai > 75', 'nilai <= 75', 'nilai == 75'], a: 0, why: '"Minimal 75" berarti 75 atau lebih, yaitu >= 75.' },
+    { q: 'Berapa isi variabel nilai?', code: 'skor = 72\nJIKA skor >= 90 MAKA nilai = "A"\nLAINNYA JIKA skor >= 80 MAKA nilai = "B"\nLAINNYA JIKA skor >= 70 MAKA nilai = "C"\nLAINNYA nilai = "D"', opts: ['C', 'B', 'D', 'A'], a: 0, why: '72 tidak >= 90, tidak >= 80, tetapi >= 70, sehingga nilai = "C".' },
+    { q: 'Tiket gratis jika umur < 5 ATAU umur > 60. Siapa yang mendapat tiket gratis?', opts: ['Nenek berumur 65 tahun', 'Kakak berumur 20 tahun', 'Adik berumur 6 tahun', 'Ayah berumur 45 tahun'], a: 0, why: '65 > 60 benar, dan dengan ATAU satu kondisi benar sudah cukup.' }
+  ],
+  loop: [
+    { q: 'Perulangan digunakan untuk...', opts: ['Menjalankan instruksi yang sama berulang kali', 'Menyimpan nilai', 'Memilih salah satu dari dua jalur', 'Menggambar flowchart'], a: 0, why: 'Perulangan mengulang instruksi tanpa harus menulisnya berkali-kali.' },
+    { type: 'input', q: 'Berapa kali "Halo" ditampilkan?', code: 'ULANGI 5 KALI\n    tampilkan "Halo"', a: '5', why: 'Isi blok dijalankan sebanyak 5 kali.' },
+    { q: 'Program "maju, maju, maju, maju" dapat disederhanakan menjadi...', opts: ['ULANGI 4 KALI [ maju ]', 'ULANGI 2 KALI [ maju ]', 'JIKA maju MAKA maju', 'maju × maju'], a: 0, why: 'Instruksi maju muncul 4 kali, jadi diulang 4 kali.' },
+    { type: 'input', q: 'Berapa total bintang yang digambar?', code: 'ULANGI 3 KALI\n    ULANGI 4 KALI\n        gambar ★', a: '12', why: 'Perulangan dalam (4 kali) dijalankan 3 kali: 3 × 4 = 12.' },
+    { type: 'input', q: 'Berapa nilai total di akhir?', code: 'total = 0\nULANGI 4 KALI\n    total = total + 5', a: '20', why: 'total bertambah 5 sebanyak 4 kali: 0 + 5 + 5 + 5 + 5 = 20.' },
+    { q: 'Perulangan yang berhenti ketika kondisinya menjadi salah disebut...', opts: ['ULANGI SELAMA (perulangan bersyarat)', 'ULANGI n KALI', 'Percabangan', 'Dekomposisi'], a: 0, why: 'ULANGI SELAMA terus berjalan selama kondisi benar.' },
+    { q: 'Mengapa program berikut tidak pernah berhenti?', code: 'angka = 1\nSELAMA angka <= 3\n    tampilkan angka', opts: ['Nilai angka tidak pernah berubah', 'Kondisinya salah sejak awal', 'Tidak ada perintah tampilkan', 'Angkanya terlalu kecil'], a: 0, why: 'angka selalu 1, sehingga angka <= 3 selalu benar. Perlu baris angka = angka + 1.' },
+    { type: 'input', q: 'Berapa blok yang dibutuhkan untuk bergerak → sebanyak 6 kali dengan ULANGI? (hitung blok ULANGI, →, dan ])', a: '3', why: 'Cukup 3 blok: ULANGI 6× [, lalu →, lalu ].' },
+    { q: 'Pola yang berulang pada "kanan, bawah, kanan, bawah, kanan, bawah" adalah...', opts: ['"kanan, bawah" sebanyak 3 kali', '"kanan" sebanyak 6 kali', '"bawah, bawah"', '"kanan, kanan, bawah"'], a: 0, why: 'Pasangan "kanan, bawah" muncul tiga kali berturut-turut.' },
+    { type: 'input', q: 'Angka terakhir yang ditampilkan adalah?', code: 'angka = 2\nSELAMA angka < 10\n    tampilkan angka\n    angka = angka + 3', a: '8', why: 'Yang tampil 2, 5, 8. Setelah itu angka = 11, kondisi 11 < 10 salah, perulangan berhenti.' }
+  ]
+};
+
+/* ============ KUIS EVALUASI (3 soal per topik, berbeda dari latihan & game) ============ */
 const QUIZ = [
-  { topic: 'algo', q: 'Ciri algoritma yang baik adalah...', opts: ['Langkahnya runtut, jelas, dan ada akhirnya', 'Langkahnya boleh diacak', 'Langkahnya tidak terbatas', 'Hanya boleh ditulis dengan bahasa pemrograman'], a: 0, why: 'Algoritma harus jelas, berurutan, dan berhingga.' },
-  { topic: 'algo', q: 'Simbol belah ketupat pada flowchart dipakai untuk...', opts: ['Keputusan atau kondisi', 'Mulai dan selesai', 'Proses', 'Input dan output'], a: 0, why: 'Belah ketupat menandai percabangan, yaitu keputusan.' },
-  { topic: 'var', q: 'Berapa nilai a pada akhir program?', code: 'a = 6\nb = 4\na = a + b', opts: ['10', '6', '4', '24'], a: 0, why: 'a diganti dengan 6 + 4 = 10.' },
-  { topic: 'var', q: 'Operator % menghasilkan...', opts: ['Sisa hasil bagi', 'Persentase', 'Hasil kali', 'Hasil bagi'], a: 0, why: 'Operator % menghitung sisa bagi, misalnya 17 % 5 = 2.' },
-  { topic: 'if', q: 'Apa yang ditampilkan?', code: 'suhu = 25\nJIKA suhu > 30 MAKA tampilkan "Panas"\nLAINNYA tampilkan "Sejuk"', opts: ['Sejuk', 'Panas', 'Hangat', 'Tidak ada'], a: 0, why: '25 tidak lebih dari 30, jadi jalur LAINNYA dipilih.' },
-  { topic: 'if', q: 'Kondisi "A DAN B" bernilai benar jika...', opts: ['A dan B keduanya benar', 'Salah satu benar', 'Keduanya salah', 'A salah, B benar'], a: 0, why: 'DAN menuntut kedua kondisi benar.' },
-  { topic: 'loop', q: 'Berapa kali "Hai" muncul?', code: 'ULANGI 3 KALI\n    tampilkan "Hai"', opts: ['3', '1', '2', '4'], a: 0, why: 'Isi blok diulang sebanyak 3 kali.' },
-  { topic: 'loop', q: 'Manfaat utama perulangan adalah...', opts: ['Menyederhanakan instruksi yang berulang', 'Membuat program lebih panjang', 'Menghapus variabel', 'Mengganti kondisi'], a: 0, why: 'Loop membuat instruksi berulang cukup ditulis sekali.' }
+  { topic: 'algo', q: 'Urutan langkah yang benar untuk menelepon teman adalah...', opts: ['Buka aplikasi → pilih kontak → tekan panggil → bicara', 'Bicara → buka aplikasi → tekan panggil → pilih kontak', 'Tekan panggil → bicara → pilih kontak → buka aplikasi', 'Pilih kontak → bicara → buka aplikasi → tekan panggil'], a: 0, why: 'Aplikasi harus dibuka dulu, lalu memilih kontak, memanggil, baru berbicara.' },
+  { topic: 'algo', q: 'Anak panah (garis alir) pada flowchart berfungsi untuk...', opts: ['Menunjukkan arah urutan langkah', 'Menandai keputusan', 'Menampilkan output', 'Mengakhiri algoritma'], a: 0, why: 'Garis alir menghubungkan simbol dan menunjukkan langkah mana yang dikerjakan berikutnya.' },
+  { topic: 'algo', q: 'Robot harus turun 2 petak lalu ke kanan 1 petak. Instruksi yang benar adalah...', opts: ['↓ ↓ →', '↓ → →', '→ → ↓', '↑ ↑ →'], a: 0, why: 'Dua kali ↓ untuk turun 2 petak, lalu satu kali → ke kanan.' },
+  { topic: 'var', q: 'Berapa nilai c?', code: 'a = 10\nb = 3\nc = a % b + a // b', opts: ['4', '3', '1', '13'], a: 0, why: '10 % 3 = 1 dan 10 // 3 = 3, sehingga c = 1 + 3 = 4.' },
+  { topic: 'var', q: 'Tipe data yang tepat untuk menyimpan "sudah membayar atau belum" adalah...', opts: ['Boolean (benar/salah)', 'Teks', 'Bilangan desimal', 'Bilangan bulat'], a: 0, why: 'Jawabannya hanya dua kemungkinan, sehingga cocok memakai boolean.' },
+  { topic: 'var', q: 'Berapa nilai x di akhir program?', code: 'x = 2\nx = x * 3\nx = x - 1', opts: ['5', '6', '4', '1'], a: 0, why: 'x menjadi 2 × 3 = 6, lalu 6 − 1 = 5.' },
+  { topic: 'if', q: 'Apa yang ditampilkan?', code: 'nilai = 90\nJIKA nilai >= 80 MAKA tampilkan "Bagus"\nLAINNYA JIKA nilai >= 90 MAKA tampilkan "Hebat"\nLAINNYA tampilkan "Coba lagi"', opts: ['Bagus', 'Hebat', 'Coba lagi', 'Bagus dan Hebat'], a: 0, why: 'Kondisi diperiksa dari atas. 90 >= 80 sudah benar, sehingga sisanya dilewati. Urutan kondisi penting!' },
+  { topic: 'if', q: '"A ATAU B" bernilai salah jika...', opts: ['A dan B keduanya salah', 'A benar', 'B benar', 'A dan B keduanya benar'], a: 0, why: 'ATAU hanya salah jika semua bagiannya salah.' },
+  { topic: 'if', q: 'Aturan "boleh masuk jika punya tiket dan tidak membawa makanan" ditulis...', opts: ['JIKA tiket DAN TIDAK bawa_makanan MAKA boleh masuk', 'JIKA tiket ATAU bawa_makanan MAKA boleh masuk', 'JIKA TIDAK tiket MAKA boleh masuk', 'JIKA bawa_makanan MAKA boleh masuk'], a: 0, why: 'Dua syarat harus dipenuhi bersamaan (DAN), dan syarat kedua adalah kebalikan dari membawa makanan (TIDAK).' },
+  { topic: 'loop', q: 'Berapa kali "Hai" ditampilkan?', code: 'ULANGI 2 KALI\n    ULANGI 3 KALI\n        tampilkan "Hai"', opts: ['6', '5', '3', '2'], a: 0, why: 'Perulangan dalam (3 kali) dijalankan 2 kali: 2 × 3 = 6.' },
+  { topic: 'loop', q: 'Kapan ULANGI SELAMA tepat digunakan?', opts: ['Saat jumlah pengulangan belum diketahui dan bergantung pada kondisi', 'Saat jumlah pengulangan sudah pasti', 'Saat memilih salah satu dari dua jalur', 'Saat menyimpan sebuah nilai'], a: 0, why: 'Perulangan bersyarat berhenti ketika kondisinya menjadi salah, bukan setelah jumlah tertentu.' },
+  { topic: 'loop', q: 'Berapa nilai total di akhir?', code: 'total = 0\nangka = 1\nSELAMA angka <= 4\n    total = total + angka\n    angka = angka + 1', opts: ['10', '4', '15', '6'], a: 0, why: 'total = 1 + 2 + 3 + 4 = 10. Saat angka menjadi 5, perulangan berhenti.' }
 ];
