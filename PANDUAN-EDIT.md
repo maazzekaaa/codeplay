@@ -100,7 +100,7 @@ dan `ARP` (pola melodi). Musik baru berbunyi setelah pengunjung mengklik/menekan
 apa pun (aturan browser), dan bisa dimatikan lewat tombol not balok di header.
 
 **Browser masih menampilkan versi lama?** Naikkan angka `?v=…` pada semua tautan
-`css/…` dan `js/…` di `index.html` (misalnya `?v=20261209` → `?v=20261210`).
+`css/…` dan `js/…` di `index.html` (misalnya `?v=20261210` → `?v=20261211`).
 
 **Menambah atau mengubah soal** — ada tiga bank soal terpisah di `js/data.js` supaya soal tidak berulang:
 `LATIHAN` (halaman Materi), `QBANK` (game Variabel & Percabangan), dan `QUIZ` (Kuis evaluasi).

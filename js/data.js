@@ -55,7 +55,7 @@ const TOPICS = [
     game: 'Logic Maze', gameDesc: 'Susun instruksi arah agar robot sampai ke bendera tujuan.',
     produk: 'Urutan instruksi dan flowchart sederhana.',
     /* satu tujuan pembelajaran (TP) untuk materi ini, diturunkan dari CP; indikator = ukuran ketercapaiannya */
-    tp: { kode: '1', tp: 'Peserta didik mampu menerapkan dekomposisi dan menyusun algoritma berupa urutan instruksi yang runtut untuk menyelesaikan persoalan sehari-hari, serta merepresentasikannya dalam bentuk deskriptif, pseudocode, atau flowchart.',
+    tp: { kode: '1', tp: 'Melalui modul dan game Logic Maze, peserta didik mampu menyusun algoritma berupa urutan instruksi yang runtut untuk menyelesaikan persoalan sehari-hari sesuai dengan kaidah pseudocode dan simbol flowchart.',
       indikator: [
         'Menjelaskan pengertian algoritma dan menyebutkan minimal 3 ciri algoritma yang baik beserta 1 contoh dari kehidupan sehari-hari.',
         'Menguraikan satu kegiatan sehari-hari (mis. berangkat sekolah) menjadi minimal 6 langkah berurutan (dekomposisi).',
@@ -117,7 +117,7 @@ const TOPICS = [
     game: 'Variable Challenge', gameDesc: 'Tebak nilai variabel setelah operasi dijalankan.',
     produk: 'Tabel penelusuran nilai variabel dan hasil operasi.',
     /* satu tujuan pembelajaran (TP) untuk materi ini, diturunkan dari CP; indikator = ukuran ketercapaiannya */
-    tp: { kode: '2', tp: 'Peserta didik mampu menuliskan dan menelusuri program sederhana yang menggunakan variabel dan operator aritmetika untuk menentukan perubahan nilai dan hasil akhir program.',
+    tp: { kode: '2', tp: 'Melalui modul dan game Variable Challenge, peserta didik mampu menelusuri perubahan nilai variabel pada program sederhana sesuai dengan tipe data dan urutan operasi operator aritmetika.',
       indikator: [
         'Membuat minimal 3 variabel dengan nama yang bermakna sesuai aturan dan menjelaskan isinya.',
         'Mengelompokkan 8 contoh nilai ke tipe data yang tepat (bilangan bulat, desimal, teks, boolean).',
@@ -179,7 +179,7 @@ const TOPICS = [
     game: 'Decision Challenge', gameDesc: 'Tentukan hasil keputusan berdasarkan kondisi yang diberikan.',
     produk: 'Diagram keputusan dan aturan percabangan sederhana.',
     /* satu tujuan pembelajaran (TP) untuk materi ini, diturunkan dari CP; indikator = ukuran ketercapaiannya */
-    tp: { kode: '3', tp: 'Peserta didik mampu menuliskan dan menelusuri program percabangan (JIKA–MAKA–LAINNYA) dengan kondisi yang memakai operator pembanding dan operator logika untuk mengambil keputusan dalam persoalan sehari-hari.',
+    tp: { kode: '3', tp: 'Melalui modul dan game Decision Challenge, peserta didik mampu menentukan hasil program percabangan JIKA–MAKA–LAINNYA sesuai dengan nilai kondisi yang memakai operator pembanding dan operator logika.',
       indikator: [
         'Menentukan nilai benar/salah dari 6 kondisi yang memakai operator pembanding.',
         'Menentukan hasil program JIKA–MAKA–LAINNYA (benar minimal 7 dari 10 soal Decision Challenge).',
@@ -240,7 +240,7 @@ const TOPICS = [
     game: 'Loop Challenge', gameDesc: 'Pakai blok ULANGI agar robot sampai tujuan dengan instruksi sesingkat mungkin.',
     produk: 'Rangkaian instruksi perulangan yang efisien.',
     /* satu tujuan pembelajaran (TP) untuk materi ini, diturunkan dari CP; indikator = ukuran ketercapaiannya */
-    tp: { kode: '4', tp: 'Peserta didik mampu mengenali pola instruksi yang berulang, lalu menuliskan dan menelusuri program perulangan (ULANGI n KALI dan ULANGI SELAMA) untuk menyelesaikan persoalan secara lebih efisien.',
+    tp: { kode: '4', tp: 'Melalui modul dan game Loop Challenge, peserta didik mampu menyusun program perulangan (ULANGI n KALI dan ULANGI SELAMA) untuk menyederhanakan instruksi yang berulang sesuai dengan pola yang ditemukan.',
       indikator: [
         'Menandai bagian yang berulang pada 3 rangkaian instruksi (pengenalan pola).',
         'Menuliskan perulangan ULANGI n KALI sehingga robot menyelesaikan Loop Challenge level 1–3.',
